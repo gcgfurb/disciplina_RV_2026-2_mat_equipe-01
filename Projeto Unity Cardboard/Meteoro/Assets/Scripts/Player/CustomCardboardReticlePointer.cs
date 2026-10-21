@@ -51,7 +51,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// <summary>
     /// Angle at which to expand the reticle when intersecting with an object (in degrees).
     /// </summary>
-    private const float _RETICLE_GROWTH_ANGLE = 1.5f;
+    private const float _RETICLE_GROWTH_ANGLE = 1.25f;
 
     /// <summary>
     /// Minimum distance between the camera and the reticle (in meters).
@@ -108,6 +108,14 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// </summary>
     private float _reticleOuterDiameter;
 
+    public bool useTimeTrigger = false;
+
+    public float timeTriggerTimeS = 1.0f;
+
+    [SerializeField] private float _timeTriggerCurrent = 0.0f;
+
+    [SerializeField] private bool _timeTriggerActivated = false;
+
     /// <summary>
     /// Start is called before the first frame update.
     /// </summary>
@@ -135,11 +143,14 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             if (_gazedAtObject != hit.transform.gameObject)
             {
                 // New GameObject.
+
                 if (IsInteractive(_gazedAtObject))
                 {
                     _gazedAtObject?.SendMessage("OnPointerExit", SendMessageOptions.DontRequireReceiver);
                 }
 
+                _timeTriggerCurrent = 0.0f;
+                _timeTriggerActivated = false;
                 _gazedAtObject = hit.transform.gameObject;
 
                 if (IsInteractive(_gazedAtObject))
@@ -149,6 +160,16 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             }
 
             SetParams(hit.distance, IsInteractive(_gazedAtObject));
+
+            // Click with time trigger
+            if (useTimeTrigger && _timeTriggerCurrent >= timeTriggerTimeS)
+            {
+                _timeTriggerActivated = true;
+                if (IsInteractive(_gazedAtObject))
+                {
+                    _gazedAtObject?.SendMessage("OnPointerClick");
+                }
+            }
         }
         else
         {
@@ -158,20 +179,24 @@ public class CustomCardboardReticlePointer : MonoBehaviour
                 _gazedAtObject?.SendMessage("OnPointerExit", SendMessageOptions.DontRequireReceiver);
             }
 
+            _timeTriggerActivated = false;
             _gazedAtObject = null;
             ResetParams();
         }
 
-        // Checks for screen touches.
-        if (Google.XR.Cardboard.Api.IsTriggerPressed
-#if UNITY_EDITOR
-            || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-#endif
-            )
+        // Checks for screen touches if not using timeTrigger.
+        if (!useTimeTrigger)
         {
-            if (IsInteractive(_gazedAtObject))
+            if (Google.XR.Cardboard.Api.IsTriggerPressed
+#if UNITY_EDITOR
+               || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+#endif
+                )
             {
-                _gazedAtObject?.SendMessage("OnPointerClick");
+                if (IsInteractive(_gazedAtObject))
+                {
+                    _gazedAtObject?.SendMessage("OnPointerClick");
+                }
             }
         }
 
@@ -183,34 +208,54 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// </summary>
     private void UpdateDiameters()
     {
-        _reticleDistanceInMeters =
-      Mathf.Clamp(_reticleDistanceInMeters, _RETICLE_MIN_DISTANCE, _RETICLE_MAX_DISTANCE);
+        _reticleDistanceInMeters = Mathf.Clamp(
+            _reticleDistanceInMeters,
+            _RETICLE_MIN_DISTANCE,
+            _RETICLE_MAX_DISTANCE
+        );
 
-        if (_reticleInnerAngle < _RETICLE_MIN_INNER_ANGLE)
+        _reticleInnerAngle = Mathf.Max(
+            _reticleInnerAngle,
+            _RETICLE_MIN_INNER_ANGLE
+        );
+
+        _reticleOuterAngle = Mathf.Max(
+            _reticleOuterAngle,
+            _RETICLE_MIN_OUTER_ANGLE
+        );
+
+        float innerHalfAngleRadians = Mathf.Deg2Rad * _reticleInnerAngle * (useTimeTrigger ? 0.6f : 0.5f);
+
+        float outerHalfAngleRadians = Mathf.Deg2Rad * _reticleOuterAngle * 0.5f;
+
+        float innerDiameter = 2f * Mathf.Tan(innerHalfAngleRadians);
+        float outerDiameter = 2f * Mathf.Tan(outerHalfAngleRadians);
+
+        float fill = 0f;
+
+        if (useTimeTrigger && timeTriggerTimeS > 0f && IsInteractive(_gazedAtObject))
         {
-            _reticleInnerAngle = _RETICLE_MIN_INNER_ANGLE;
+            fill = Mathf.Clamp01(_timeTriggerCurrent / timeTriggerTimeS);
         }
 
-        if (_reticleOuterAngle < _RETICLE_MIN_OUTER_ANGLE)
-        {
-            _reticleOuterAngle = _RETICLE_MIN_OUTER_ANGLE;
-        }
-
-        float inner_half_angle_radians = Mathf.Deg2Rad * _reticleInnerAngle * 0.5f;
-        float outer_half_angle_radians = Mathf.Deg2Rad * _reticleOuterAngle * 0.5f;
-
-        float inner_diameter = 2.0f * Mathf.Tan(inner_half_angle_radians);
-        float outer_diameter = 2.0f * Mathf.Tan(outer_half_angle_radians);
+        innerDiameter = Mathf.Lerp(innerDiameter, 0f, fill);
 
         _reticleInnerDiameter = Mathf.Lerp(
-            _reticleInnerDiameter, inner_diameter, Time.unscaledDeltaTime * _RETICLE_GROWTH_SPEED);
-        _reticleOuterDiameter = Mathf.Lerp(
-            _reticleOuterDiameter, outer_diameter, Time.unscaledDeltaTime * _RETICLE_GROWTH_SPEED);
+            _reticleInnerDiameter,
+            innerDiameter,
+            Time.unscaledDeltaTime * _RETICLE_GROWTH_SPEED
+        );
 
-        _reticleMaterial.SetFloat(
-            "_InnerDiameter", _reticleInnerDiameter * _reticleDistanceInMeters);
-        _reticleMaterial.SetFloat(
-            "_OuterDiameter", _reticleOuterDiameter * _reticleDistanceInMeters);
+        _reticleOuterDiameter = Mathf.Lerp(
+            _reticleOuterDiameter,
+            outerDiameter,
+            Time.unscaledDeltaTime * _RETICLE_GROWTH_SPEED
+        );
+
+        _reticleMaterial.SetFloat("_InnerDiameter", _reticleInnerDiameter * _reticleDistanceInMeters);
+
+        _reticleMaterial.SetFloat("_OuterDiameter", _reticleOuterDiameter * _reticleDistanceInMeters);
+
         _reticleMaterial.SetFloat("_DistanceInMeters", _reticleDistanceInMeters);
     }
 
@@ -228,11 +273,16 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         {
             _reticleInnerAngle = _RETICLE_MIN_INNER_ANGLE + _RETICLE_GROWTH_ANGLE;
             _reticleOuterAngle = _RETICLE_MIN_OUTER_ANGLE + _RETICLE_GROWTH_ANGLE;
+            if (useTimeTrigger && !_timeTriggerActivated)
+            {
+                _timeTriggerCurrent += Time.deltaTime;
+            }
         }
         else
         {
             _reticleInnerAngle = _RETICLE_MIN_INNER_ANGLE;
             _reticleOuterAngle = _RETICLE_MIN_OUTER_ANGLE;
+            _timeTriggerCurrent = 0.0f;
         }
     }
 

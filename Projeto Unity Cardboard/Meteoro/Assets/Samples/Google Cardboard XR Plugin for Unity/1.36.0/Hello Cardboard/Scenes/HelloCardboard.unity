@@ -996,6 +996,10 @@ MonoBehaviour:
   ReticleInteractionLayerMask:
     serializedVersion: 2
     m_Bits: 8
+  useTimeTrigger: 0
+  timeTriggerTimeS: 1
+  _timeTriggerCurrent: 0
+  _timeTriggerActivated: 0
 --- !u!1 &1490385947
 GameObject:
   m_ObjectHideFlags: 0
