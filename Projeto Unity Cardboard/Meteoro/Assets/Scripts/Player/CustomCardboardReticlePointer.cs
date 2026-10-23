@@ -2,6 +2,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
+/// Controller type for interactions in the game. Camera is controlled with Gyroscope or, in editor, with Mouse.
+/// </summary>
+public enum ControllerType
+{
+    Touch = 0,      // Tap on screen. In editor, overriden to Left mouse button
+    Timer = 1,      // Look for n seconds
+    Controller = 2, // Click on controller
+}
+
+/// <summary>
 /// Draws a circular reticle in front of any object that the user points at.
 /// </summary>
 /// <remarks>
@@ -108,13 +118,15 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// </summary>
     private float _reticleOuterDiameter;
 
-    public bool useTimeTrigger = false;
+    [Space]
+    public ControllerType controllerType = ControllerType.Touch;
+    [Space]
 
     public float timeTriggerTimeS = 1.0f;
 
     [SerializeField] private float _timeTriggerCurrent = 0.0f;
 
-    [SerializeField] private bool _timeTriggerActivated = false;
+    private bool _timeTriggerActivated = false;
 
     /// <summary>
     /// Start is called before the first frame update.
@@ -134,8 +146,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        // Casts ray towards camera's forward direction, to detect if a GameObject is being gazed
-        // at.
+        // Casts ray towards camera's forward direction, to detect if a GameObject is being gazed at.
         RaycastHit hit;
         if (Physics.Raycast(transform.position, transform.forward, out hit, _RETICLE_MAX_DISTANCE))
         {
@@ -155,19 +166,19 @@ public class CustomCardboardReticlePointer : MonoBehaviour
 
                 if (IsInteractive(_gazedAtObject))
                 {
-                    _gazedAtObject.SendMessage("OnPointerEnter", SendMessageOptions.DontRequireReceiver);
+                    _gazedAtObject?.SendMessage("OnPointerEnter", SendMessageOptions.DontRequireReceiver);
                 }
             }
 
             SetParams(hit.distance, IsInteractive(_gazedAtObject));
 
-            // Click with time trigger
-            if (useTimeTrigger && _timeTriggerCurrent >= timeTriggerTimeS)
+            // Click with time trigger if using ControllerType.Timer.
+            if (controllerType == ControllerType.Timer && _timeTriggerCurrent >= timeTriggerTimeS)
             {
                 _timeTriggerActivated = true;
                 if (IsInteractive(_gazedAtObject))
                 {
-                    _gazedAtObject?.SendMessage("OnPointerClick");
+                    _gazedAtObject?.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
                 }
             }
         }
@@ -184,18 +195,18 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             ResetParams();
         }
 
-        // Checks for screen touches if not using timeTrigger.
-        if (!useTimeTrigger)
+        // Checks for screen touches if using ControllerType.Touch.
+        if (controllerType == ControllerType.Touch)
         {
-            if (Google.XR.Cardboard.Api.IsTriggerPressed
 #if UNITY_EDITOR
-               || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            if (Google.XR.Cardboard.Api.IsTriggerPressed || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+#else
+            if (Google.XR.Cardboard.Api.IsTriggerPressed)
 #endif
-                )
             {
                 if (IsInteractive(_gazedAtObject))
                 {
-                    _gazedAtObject?.SendMessage("OnPointerClick");
+                    _gazedAtObject?.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
                 }
             }
         }
@@ -224,7 +235,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             _RETICLE_MIN_OUTER_ANGLE
         );
 
-        float innerHalfAngleRadians = Mathf.Deg2Rad * _reticleInnerAngle * (useTimeTrigger ? 0.6f : 0.5f);
+        float innerHalfAngleRadians = Mathf.Deg2Rad * _reticleInnerAngle * (controllerType == ControllerType.Timer ? 0.6f : 0.5f);
 
         float outerHalfAngleRadians = Mathf.Deg2Rad * _reticleOuterAngle * 0.5f;
 
@@ -233,7 +244,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
 
         float fill = 0f;
 
-        if (useTimeTrigger && timeTriggerTimeS > 0f && IsInteractive(_gazedAtObject))
+        if (controllerType == ControllerType.Timer && timeTriggerTimeS > 0f && IsInteractive(_gazedAtObject))
         {
             fill = Mathf.Clamp01(_timeTriggerCurrent / timeTriggerTimeS);
         }
@@ -273,7 +284,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         {
             _reticleInnerAngle = _RETICLE_MIN_INNER_ANGLE + _RETICLE_GROWTH_ANGLE;
             _reticleOuterAngle = _RETICLE_MIN_OUTER_ANGLE + _RETICLE_GROWTH_ANGLE;
-            if (useTimeTrigger && !_timeTriggerActivated)
+            if (controllerType == ControllerType.Timer && !_timeTriggerActivated)
             {
                 _timeTriggerCurrent += Time.deltaTime;
             }
@@ -282,7 +293,10 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         {
             _reticleInnerAngle = _RETICLE_MIN_INNER_ANGLE;
             _reticleOuterAngle = _RETICLE_MIN_OUTER_ANGLE;
-            _timeTriggerCurrent = 0.0f;
+            if (controllerType == ControllerType.Timer)
+            {
+                _timeTriggerCurrent = 0.0f;
+            }
         }
     }
 
