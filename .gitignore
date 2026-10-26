@@ -56,7 +56,7 @@ sysinfo.txt
 *.unitypackage
 /_deploy-Unity/
 *.DS_Store
-
+.vscode
 # Crashlytics generated file
 crashlytics-build.properties
 
