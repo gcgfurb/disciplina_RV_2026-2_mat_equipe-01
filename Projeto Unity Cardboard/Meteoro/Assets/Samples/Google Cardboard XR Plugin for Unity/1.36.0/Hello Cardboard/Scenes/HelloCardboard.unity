@@ -251,7 +251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetFrameRate
   FPSLimit: 120
-  FPSLimitEditor: 144
+  FPSLimitEditor: 60
 --- !u!1 &148680882
 GameObject:
   m_ObjectHideFlags: 0
