@@ -4,7 +4,7 @@ public class PlayerStats : MonoBehaviour
 {
     public static PlayerStats instance;
 
-    public float money = 0.0f;
+    public long money = 0;
     public Weapon selectedWeapon = null;
 
     public float currentCooldown = 0.0f;
@@ -17,6 +17,11 @@ public class PlayerStats : MonoBehaviour
     private void Start()
     {
         selectedWeapon = GameManager.instance.weapons[0];
+    }
+
+    public void AddMoney(long money)
+    {
+        this.money += money;
     }
 
     private void Update()

@@ -6,10 +6,7 @@ public abstract class Weapon : ScriptableObject
     public float damage = 1.0f;
     public float cooldown = 1.0f;
     public float spread = 0.0f;
-    public float cost = 1.0f;
+    public long cost = 1;
 
-    /// <summary>
-    /// Shoots if the player's weapon is not on cooldown.
-    /// </summary>
     public abstract void TryShoot();
 }

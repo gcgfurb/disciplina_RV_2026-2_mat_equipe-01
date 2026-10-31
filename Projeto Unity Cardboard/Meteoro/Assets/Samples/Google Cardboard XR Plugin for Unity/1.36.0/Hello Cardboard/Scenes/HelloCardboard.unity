@@ -436,6 +436,100 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 148680882}
   m_Mesh: {fileID: 8314613897149603259, guid: 1712e013c7c2d4169b7e9bfb5a2d8c84, type: 3}
+--- !u!1001 &152356331
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 273210177}
+    m_Modifications:
+    - target: {fileID: -7309477836047476569, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: b74defabae290144b9450b31567e7159, type: 2}
+    - target: {fileID: 147718708362971228, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_Name
+      value: WeaponSwitch RayCast
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+--- !u!1 &273210176
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 273210177}
+  m_Layer: 0
+  m_Name: WeaponSwitches
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &273210177
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273210176}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1384957763}
+  - {fileID: 1986602631}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &389255504
 GameObject:
   m_ObjectHideFlags: 0
@@ -568,6 +662,75 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 171526, guid: 15fcd94adb15b48f7bb4a80622ae7046, type: 3}
   m_PrefabInstance: {fileID: 1420918494}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &565075850
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 273210177}
+    m_Modifications:
+    - target: {fileID: -7309477836047476569, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: text
+      value: 
+      objectReference: {fileID: 1000864819}
+    - target: {fileID: -7309477836047476569, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: b3dadc9afce32d041b654362688384dc, type: 2}
+    - target: {fileID: -7309477836047476569, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: unlocked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 147718708362971228, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_Name
+      value: WeaponSwitch Projectile
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
 --- !u!1 &907292807
 GameObject:
   m_ObjectHideFlags: 0
@@ -1043,6 +1206,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MouseCameraMovement
   mouseSensitivity: 15
   maxLookAngle: 90
+--- !u!102 &1000864819 stripped
+TextMesh:
+  m_CorrespondingSourceObject: {fileID: 5467540613215771153, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+  m_PrefabInstance: {fileID: 565075850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1199920616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1148,6 +1316,11 @@ LightingSettings:
   m_PVRFilteringAtrousPositionSigmaIndirect: 2
   m_PVRFilteringAtrousPositionSigmaAO: 1
   m_RespectSceneVisibilityWhenBakingGI: 0
+--- !u!4 &1384957763 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+  m_PrefabInstance: {fileID: 565075850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1420918494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1243,7 +1416,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomCardboardReticlePointer
   ReticleSortingOrder: 32767
-  controllerType: 1
+  controllerType: 0
   timeTriggerTimeS: 1
   _timeTriggerCurrent: 0
 --- !u!1 &1490385947
@@ -1587,6 +1760,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd68f027e715c44aa8d097000d4cccfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1986602631 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}
+  m_PrefabInstance: {fileID: 152356331}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1599,3 +1777,4 @@ SceneRoots:
   - {fileID: 32363374}
   - {fileID: 46022449}
   - {fileID: 954220014}
+  - {fileID: 273210177}

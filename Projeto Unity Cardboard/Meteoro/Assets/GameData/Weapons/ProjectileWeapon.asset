@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 174c1b1b8428b844f87da594b3d575ca, type: 3}
   m_Name: ProjectileWeapon
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileWeapon
-  weaponName: Weapon
+  weaponName: Projectile
   damage: 1
-  cooldown: 1
+  cooldown: 0.2
   spread: 0
-  cost: 1
+  cost: 5
   projectile: {fileID: 816538466860274099, guid: 54ea92270e9d3d947b9580cf5cfbcb99, type: 3}
   velocity: 3

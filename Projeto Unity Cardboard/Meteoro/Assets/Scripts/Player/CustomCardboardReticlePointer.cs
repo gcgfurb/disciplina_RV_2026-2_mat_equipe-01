@@ -51,7 +51,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// <summary>
     /// Angle at which to expand the reticle when intersecting with an object (in degrees).
     /// </summary>
-    private const float _RETICLE_GROWTH_ANGLE = 1.25f;
+    private const float _RETICLE_GROWTH_ANGLE = 1.0f;
 
     /// <summary>
     /// Minimum distance between the camera and the reticle (in meters).

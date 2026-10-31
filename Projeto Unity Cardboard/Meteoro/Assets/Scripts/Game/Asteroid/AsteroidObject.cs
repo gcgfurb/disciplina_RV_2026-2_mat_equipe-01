@@ -28,6 +28,8 @@ public class AsteroidObject : MonoBehaviour
 
     private void DestroyAsteroid()
     {
+        PlayerStats.instance.AddMoney(asteroid.money);
+
         Destroy(gameObject);
     }
 

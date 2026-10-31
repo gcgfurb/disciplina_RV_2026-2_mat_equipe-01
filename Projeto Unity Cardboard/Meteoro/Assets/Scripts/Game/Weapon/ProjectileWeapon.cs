@@ -10,7 +10,6 @@ public class ProjectileWeapon : Weapon
     override public void TryShoot()
     {
         if (PlayerStats.instance.currentCooldown > 0.0f) return;
-
         PlayerStats.instance.currentCooldown = cooldown;
 
         GameObject spawnedGameObject = Instantiate(projectile, PlayerStats.instance.transform.position, Quaternion.identity, GameManager.instance.transform);

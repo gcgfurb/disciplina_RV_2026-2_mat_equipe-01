@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 713ab4e223a98c44d982d2c632d0bcfe, type: 3}
   m_Name: RaycastWeapon
   m_EditorClassIdentifier: Assembly-CSharp::RaycastWeapon
-  weaponName: Weapon
+  weaponName: Raycast
   damage: 1
-  cooldown: 1
+  cooldown: 0.2
   spread: 0
-  cost: 1
+  cost: 5
+  range: 1000
   color: {r: 1, g: 1, b: 1, a: 1}
   raycastWeaponType: 0
