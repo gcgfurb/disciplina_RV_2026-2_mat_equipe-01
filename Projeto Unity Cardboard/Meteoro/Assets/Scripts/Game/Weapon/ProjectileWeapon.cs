@@ -5,9 +5,9 @@ public class ProjectileWeapon : Weapon
 {
     [Space]
     public GameObject projectile = null;
-    public float velocity = 3.0f;
+    public float speed = 3.0f;
 
-    override public void TryShoot()
+    override public void TryShoot(AsteroidObject target)
     {
         if (PlayerStats.instance.currentCooldown > 0.0f) return;
         PlayerStats.instance.currentCooldown = cooldown;
@@ -15,6 +15,6 @@ public class ProjectileWeapon : Weapon
         GameObject spawnedGameObject = Instantiate(projectile, PlayerStats.instance.transform.position, Quaternion.identity, GameManager.instance.transform);
         Projectile spawnedProjectile = spawnedGameObject.GetComponent<Projectile>();
         
-        spawnedProjectile.Setup(this, GameManager.instance.mainCamera.transform.forward);
+        spawnedProjectile.Setup(this, GameManager.instance.mainCamera.transform.forward, target);
     }
 }

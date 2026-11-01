@@ -2,21 +2,37 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public Weapon weapon;
+    public ProjectileWeapon weapon;
     public Vector3 velocity;
     public float life = 5.0f;
 
-    public void Setup(Weapon weapon, Vector3 direction)
-    {
-        ProjectileWeapon projectileWeapon = (ProjectileWeapon)weapon;
+    public AsteroidObject target;
 
-        this.weapon = projectileWeapon;
-        velocity = direction * projectileWeapon.velocity;
+    public const float TURN_SPEED = 360.0f; // Degrees per second
+
+    public void Setup(ProjectileWeapon weapon, Vector3 direction, AsteroidObject target)
+    {
+        this.weapon = weapon;
+        velocity = direction * weapon.speed;
+        this.target = target;
     }
 
     private void Update()
     {
+        if (target != null)
+        {
+            Vector3 direction = (target.transform.position - transform.position).normalized;
+
+            velocity = Vector3.RotateTowards(
+                velocity,
+                direction * weapon.speed,
+                TURN_SPEED * Time.deltaTime,
+                0f
+            );
+        }
+
         transform.position += velocity * Time.deltaTime;
+
         life -= Time.deltaTime;
 
         if (life <= 0.0f) EndProjectile();

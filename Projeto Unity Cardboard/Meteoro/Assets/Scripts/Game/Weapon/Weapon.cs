@@ -8,5 +8,5 @@ public abstract class Weapon : ScriptableObject
     public float spread = 0.0f;
     public long cost = 1;
 
-    public abstract void TryShoot();
+    public abstract void TryShoot(AsteroidObject target);
 }

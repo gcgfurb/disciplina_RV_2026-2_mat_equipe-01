@@ -14,7 +14,7 @@ public class RaycastWeapon : Weapon
     public Color color = Color.white;
     public RaycastWeaponType raycastWeaponType = RaycastWeaponType.Bullet;
 
-    override public void TryShoot()
+    override public void TryShoot(AsteroidObject target)
     {
         if (PlayerStats.instance.currentCooldown > 0.0f) return;
         PlayerStats.instance.currentCooldown = cooldown;
