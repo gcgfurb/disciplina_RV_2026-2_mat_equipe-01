@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AsteroidManager : MonoBehaviour
@@ -6,6 +7,9 @@ public class AsteroidManager : MonoBehaviour
 
     public float spawnTime = 1.0f;
     public float spawnVolumeSideLength = 10.0f;
+    public float asteroidSpeedMultiplier = 1.0f;
+
+    public List<AsteroidObject> spawnedAsteroids;
 
     [SerializeField] private float spawnTimeCooldown;
 
@@ -29,7 +33,32 @@ public class AsteroidManager : MonoBehaviour
             GameObject spawnedGameObject = Instantiate(asteroid, asteroidPosition, Quaternion.identity, transform);
             AsteroidObject spawnedAsteroidObject = spawnedGameObject.GetComponent<AsteroidObject>();
 
-            spawnedAsteroidObject.Setup(GameManager.instance.asteroids[0], Vector3.zero);
+            spawnedAsteroidObject.Setup(GameManager.instance.asteroids[0], Vector3.back * asteroidSpeedMultiplier);
+
+            spawnedAsteroids.Add(spawnedAsteroidObject);
+        }
+
+        // If asteroid is behind ShipStats' asteroidTarget Z position, it hit the ship
+
+        for (int i = spawnedAsteroids.Count - 1; i >= 0; i--)
+        {
+            AsteroidObject asteroid = spawnedAsteroids[i];
+
+            if (asteroid == null)
+            {
+                spawnedAsteroids.RemoveAt(i);
+            }
+            else if (asteroid.destroyed)
+            {
+                Destroy(asteroid.gameObject);
+                spawnedAsteroids.RemoveAt(i);
+            }
+            else if (asteroid.transform.position.z <= ShipStats.instance.asteroidTarget.position.z)
+            {
+                asteroid.HitShip();
+                Destroy(asteroid.gameObject);
+                spawnedAsteroids.RemoveAt(i);
+            }
         }
     }
 }

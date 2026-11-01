@@ -231,13 +231,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 32363370}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.5, z: 4.99}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 3.5, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1841824515}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &32363375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,6 +680,8 @@ MonoBehaviour:
   asteroid: {fileID: 8411688048395383856, guid: 378b15b2552e03145a681902e5c129f3, type: 3}
   spawnTime: 5
   spawnVolumeSideLength: 10
+  asteroidSpeedMultiplier: 3
+  spawnedAsteroids: []
   spawnTimeCooldown: 0
 --- !u!4 &954220014
 Transform:
@@ -690,7 +692,7 @@ Transform:
   m_GameObject: {fileID: 954220012}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5, z: 10}
+  m_LocalPosition: {x: 0, y: 5, z: 15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -960,7 +962,6 @@ GameObject:
   - component: {fileID: 1293532691}
   - component: {fileID: 1293532694}
   - component: {fileID: 1293532693}
-  - component: {fileID: 1293532692}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -983,27 +984,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1841824515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1293532692
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1293532690}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1293532693
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1231,6 +1211,37 @@ MonoBehaviour:
   controllerType: 0
   timeTriggerTimeS: 1
   _timeTriggerCurrent: 0
+--- !u!1 &1449528727
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1449528728}
+  m_Layer: 0
+  m_Name: AsteroidTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1449528728
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449528727}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1841824515}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1841824514
 GameObject:
   m_ObjectHideFlags: 0
@@ -1240,6 +1251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1841824515}
+  - component: {fileID: 1841824516}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -1263,8 +1275,24 @@ Transform:
   - {fileID: 1293532691}
   - {fileID: 32363374}
   - {fileID: 273210177}
+  - {fileID: 1449528728}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1841824516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841824514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c80349edd2a4c6642a68701d839ca16c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipStats
+  maxHealth: 100
+  health: 100
+  asteroidTarget: {fileID: 1449528728}
 --- !u!4 &1986602631 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4486723668838736026, guid: 10d6eadf267fe5a4797527e0d48d8f8c, type: 3}

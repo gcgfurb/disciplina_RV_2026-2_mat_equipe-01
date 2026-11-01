@@ -6,6 +6,8 @@ public class AsteroidObject : MonoBehaviour
     public float health = 1.0f;
     public Vector3 velocity;
 
+    public bool destroyed = false;
+
     public void Setup(Asteroid asteroid, Vector3 direction)
     {
         this.asteroid = asteroid;
@@ -15,7 +17,11 @@ public class AsteroidObject : MonoBehaviour
 
     private void Update()
     {
-        if (health <= 0.0f) DestroyAsteroid();
+        if (health <= 0.0f)
+        {
+            DestroyAsteroid();
+            return;
+        }
         else if (health > asteroid.maxHealth) health = asteroid.maxHealth;
 
         transform.position += velocity * Time.deltaTime;
@@ -30,7 +36,14 @@ public class AsteroidObject : MonoBehaviour
     {
         PlayerStats.instance.AddMoney(asteroid.money);
 
-        Destroy(gameObject);
+        destroyed = true;
+    }
+
+    public void HitShip()
+    {
+        ShipStats.instance.Damage(asteroid.damage);
+
+        destroyed = true;
     }
 
     public void OnPointerClick()
