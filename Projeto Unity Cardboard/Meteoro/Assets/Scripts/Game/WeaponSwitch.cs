@@ -9,9 +9,9 @@ public class WeaponSwitch : MonoBehaviour
     public long cost;
     public bool unlocked = false;
 
-    private void Start()
+    private void Awake()
     {
-        text.text = weapon.name;
+        UpdateText();
         cost = weapon.cost;
     }
 
@@ -20,9 +20,7 @@ public class WeaponSwitch : MonoBehaviour
         if (unlocked) { 
             PlayerStats.instance.selectedWeapon = weapon;
 
-#if UNITY_EDITOR
             Debug.Log("Equipped: " + weapon.weaponName);
-#endif
         }
         else
         {
@@ -30,16 +28,21 @@ public class WeaponSwitch : MonoBehaviour
             {
                 PlayerStats.instance.money -= cost;
                 unlocked = true;
-#if UNITY_EDITOR
+
+                UpdateText();
+
                 Debug.Log("Bought " + weapon.weaponName + " for " + cost);
-#endif
             }
-#if UNITY_EDITOR
             else
             {
                 Debug.Log("Not enough money to buy " + weapon.weaponName + ", costs " + cost + ", you have " + PlayerStats.instance.money);
             }
-#endif
         }
+    }
+
+    private void UpdateText()
+    {
+        if (!unlocked) text.text = weapon.name + "\n Costs: " + weapon.cost;
+        else text.text = weapon.name + "\n Unlocked";
     }
 }
