@@ -19,6 +19,8 @@ public enum ControllerType
 /// </remarks>
 public class CustomCardboardReticlePointer : MonoBehaviour
 {
+    public static CustomCardboardReticlePointer instance;
+
     /// <summary>
     /// Sorting order to use for the reticle's renderer.
     /// </summary>
@@ -118,6 +120,11 @@ public class CustomCardboardReticlePointer : MonoBehaviour
 
     private bool _timeTriggerActivated = false;
 
+    private void Awake()
+    {
+        instance = this;
+    }
+
     /// <summary>
     /// Start is called before the first frame update.
     /// </summary>
@@ -201,6 +208,12 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         }
 
         UpdateDiameters();
+    }
+
+    public Vector3 GetPointerPosition()
+    {
+        if (_gazedAtObject != null) return _gazedAtObject.transform.position;
+        else return transform.position + transform.forward * _RETICLE_MAX_DISTANCE;
     }
 
     /// <summary>
