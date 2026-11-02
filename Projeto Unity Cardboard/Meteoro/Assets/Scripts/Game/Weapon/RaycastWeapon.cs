@@ -12,6 +12,7 @@ public class RaycastWeapon : Weapon
     [Space]
     public float range = 1000.0f;
     public Color color = Color.white;
+    public float tracerTime = 0.1f;
     public RaycastWeaponType raycastWeaponType = RaycastWeaponType.Bullet;
 
     override public void TryShoot(AsteroidObject target)
@@ -23,6 +24,9 @@ public class RaycastWeapon : Weapon
         {
             if (hit.collider.gameObject.CompareTag("Asteroid")) {
                 AsteroidObject asteroidObject = hit.collider.gameObject.GetComponent<AsteroidObject>();
+
+                PlayerStats.instance.shipWeapon.ShootTrace(target.transform.position, color, tracerTime);
+
                 asteroidObject.Damage(damage);
             }
         }

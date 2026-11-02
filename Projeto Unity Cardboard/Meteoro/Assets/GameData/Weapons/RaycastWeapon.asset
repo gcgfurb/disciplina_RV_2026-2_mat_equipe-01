@@ -19,4 +19,5 @@ MonoBehaviour:
   cost: 5
   range: 1000
   color: {r: 1, g: 1, b: 1, a: 1}
+  tracerTime: 0.1
   raycastWeaponType: 0

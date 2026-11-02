@@ -5,6 +5,8 @@ public class PlayerStats : MonoBehaviour
     public static PlayerStats instance;
 
     public TextMesh moneyText;
+    public ShipWeapon shipWeapon;
+    [Space]
 
     public long money = 0;
     public Weapon selectedWeapon = null;

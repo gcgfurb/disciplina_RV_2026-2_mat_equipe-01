@@ -12,9 +12,11 @@ public class ProjectileWeapon : Weapon
         if (PlayerStats.instance.currentCooldown > 0.0f) return;
         PlayerStats.instance.currentCooldown = cooldown;
 
-        GameObject spawnedGameObject = Instantiate(projectile, PlayerStats.instance.transform.position, Quaternion.identity, GameManager.instance.transform);
+        GameObject spawnedGameObject = Instantiate(projectile, PlayerStats.instance.shipWeapon.barrel.position, Quaternion.identity, GameManager.instance.transform);
         Projectile spawnedProjectile = spawnedGameObject.GetComponent<Projectile>();
-        
-        spawnedProjectile.Setup(this, GameManager.instance.mainCamera.transform.forward, target);
+
+        Vector3 direction = (PlayerStats.instance.shipWeapon.barrel.position - target.transform.position).normalized;
+
+        spawnedProjectile.Setup(this, direction, target);
     }
 }

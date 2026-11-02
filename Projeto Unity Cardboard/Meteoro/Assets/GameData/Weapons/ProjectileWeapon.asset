@@ -18,4 +18,4 @@ MonoBehaviour:
   spread: 0
   cost: 5
   projectile: {fileID: 816538466860274099, guid: 54ea92270e9d3d947b9580cf5cfbcb99, type: 3}
-  velocity: 3
+  speed: 10
