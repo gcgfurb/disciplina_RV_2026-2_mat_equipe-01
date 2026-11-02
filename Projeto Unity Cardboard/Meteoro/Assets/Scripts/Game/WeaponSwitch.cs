@@ -8,17 +8,26 @@ public class WeaponSwitch : MonoBehaviour
     
     public long cost;
     public bool unlocked = false;
+    public bool equipped = false;
 
     private void Awake()
     {
-        UpdateText();
         cost = weapon.cost;
+    }
+
+    private void Start()
+    {
+        equipped = unlocked = (weapon == PlayerStats.instance.equippedWeapon);
+        UpdateText();
     }
 
     public void OnPointerClick()
     {
         if (unlocked) { 
-            PlayerStats.instance.selectedWeapon = weapon;
+            PlayerStats.instance.equippedWeapon = weapon;
+            WeaponSwitchManager.instance.ResetAllWeaponSwitches();
+            equipped = true;
+            UpdateText();
 
             Debug.Log("Equipped: " + weapon.weaponName);
         }
@@ -28,7 +37,6 @@ public class WeaponSwitch : MonoBehaviour
             {
                 PlayerStats.instance.money -= cost;
                 unlocked = true;
-
                 UpdateText();
 
                 Debug.Log("Bought " + weapon.weaponName + " for " + cost);
@@ -40,9 +48,22 @@ public class WeaponSwitch : MonoBehaviour
         }
     }
 
-    private void UpdateText()
+    public void UpdateText()
     {
-        if (!unlocked) text.text = weapon.name + "\n Costs: " + weapon.cost;
-        else text.text = weapon.name + "\n Unlocked";
+        if (!unlocked)
+        {
+            text.text = weapon.name + "\n Costs: " + weapon.cost;
+        }
+        else
+        {
+            if (!equipped)
+            {
+                text.text = weapon.name + "\n Unlocked";
+            }
+            else
+            {
+                text.text = weapon.name + "\n Equipped";
+            }
+        }
     }
 }

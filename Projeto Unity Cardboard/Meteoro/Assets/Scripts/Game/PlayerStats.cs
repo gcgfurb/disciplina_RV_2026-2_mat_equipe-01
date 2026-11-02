@@ -9,18 +9,14 @@ public class PlayerStats : MonoBehaviour
     [Space]
 
     public long money = 0;
-    public Weapon selectedWeapon = null;
+    public Weapon equippedWeapon = null;
 
     public float currentCooldown = 0.0f;
 
     private void Awake()
     {
         instance = this;
-    }
-
-    private void Start()
-    {
-        selectedWeapon = GameManager.instance.weapons[0];
+        equippedWeapon = GameManager.instance.weapons[0];
     }
 
     public void AddMoney(long money)

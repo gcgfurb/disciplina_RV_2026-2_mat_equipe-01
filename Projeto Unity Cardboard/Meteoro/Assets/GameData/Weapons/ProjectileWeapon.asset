@@ -15,7 +15,10 @@ MonoBehaviour:
   weaponName: Projectile
   damage: 1
   cooldown: 0.2
-  spread: 0
+  spread: 25
   cost: 5
   projectile: {fileID: 816538466860274099, guid: 54ea92270e9d3d947b9580cf5cfbcb99, type: 3}
   speed: 10
+  life: 3
+  noTurnTime: 0.3
+  turnSpeed: 120

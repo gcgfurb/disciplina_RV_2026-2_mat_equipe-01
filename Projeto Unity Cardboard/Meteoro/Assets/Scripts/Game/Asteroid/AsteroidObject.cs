@@ -48,7 +48,7 @@ public class AsteroidObject : MonoBehaviour
 
     public void OnPointerClick()
     {
-        PlayerStats.instance.selectedWeapon.TryShoot(this);
+        PlayerStats.instance.equippedWeapon.TryShoot(this);
     }
 
     public void OnCollisionEnter(Collision collision)
