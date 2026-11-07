@@ -21,4 +21,4 @@ MonoBehaviour:
   speed: 10
   life: 3
   noTurnTime: 0.3
-  turnSpeed: 120
+  turnSpeed: 555

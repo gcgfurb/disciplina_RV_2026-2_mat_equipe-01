@@ -5,10 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MainGame.unity
     guid: 95e745db8ba043c40af9a79781a3e8ff
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Multiplayer Test.unity
     guid: ef24dac0e1de34ec9a0b10f9f1fad658
   m_configObjects:

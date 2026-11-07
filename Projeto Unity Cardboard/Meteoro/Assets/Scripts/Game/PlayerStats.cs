@@ -13,7 +13,7 @@ public class PlayerStats : MonoBehaviour
 
     public float currentCooldown = 0.0f;
 
-    private void Awake()
+    private void Start()
     {
         instance = this;
         equippedWeapon = GameManager.instance.weapons[0];

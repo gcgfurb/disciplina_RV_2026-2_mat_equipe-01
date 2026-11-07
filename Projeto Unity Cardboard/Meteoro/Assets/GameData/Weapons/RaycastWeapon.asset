@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RaycastWeapon
   m_EditorClassIdentifier: Assembly-CSharp::RaycastWeapon
   weaponName: Raycast
-  damage: 1
+  damage: 5
   cooldown: 0.2
   spread: 0
   cost: 5

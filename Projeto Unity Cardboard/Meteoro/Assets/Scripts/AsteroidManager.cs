@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class AsteroidManager : MonoBehaviour
@@ -20,44 +21,47 @@ public class AsteroidManager : MonoBehaviour
 
     private void Update()
     {
-        spawnTimeCooldown -= Time.deltaTime;
-        if (spawnTimeCooldown <= 0.0f)
+        if(NetworkManager.Singleton.IsServer)
         {
-            spawnTimeCooldown = spawnTime;
-
-            Vector3 asteroidPosition =
-                new Vector3(Random.value * spawnVolumeSideLength, Random.value * spawnVolumeSideLength, Random.value * spawnVolumeSideLength) -
-                new Vector3(spawnVolumeSideLength / 2.0f,         spawnVolumeSideLength / 2.0f,         spawnVolumeSideLength / 2.0f) +
-                transform.position;
-
-            GameObject spawnedGameObject = Instantiate(asteroid, asteroidPosition, Quaternion.identity, transform);
-            AsteroidObject spawnedAsteroidObject = spawnedGameObject.GetComponent<AsteroidObject>();
-
-            spawnedAsteroidObject.Setup(GameManager.instance.asteroids[0], Vector3.back * asteroidSpeedMultiplier);
-
-            spawnedAsteroids.Add(spawnedAsteroidObject);
-        }
-
-        // If asteroid is behind ShipStats' asteroidTarget Z position, it hit the ship
-
-        for (int i = spawnedAsteroids.Count - 1; i >= 0; i--)
-        {
-            AsteroidObject asteroid = spawnedAsteroids[i];
-
-            if (asteroid == null)
+            spawnTimeCooldown -= Time.deltaTime;
+            if (spawnTimeCooldown <= 0.0f)
             {
-                spawnedAsteroids.RemoveAt(i);
+                spawnTimeCooldown = spawnTime;
+
+                Vector3 asteroidPosition =
+                    new Vector3(Random.value * spawnVolumeSideLength, Random.value * spawnVolumeSideLength, Random.value * spawnVolumeSideLength) -
+                    new Vector3(spawnVolumeSideLength / 2.0f,         spawnVolumeSideLength / 2.0f,         spawnVolumeSideLength / 2.0f) +
+                    transform.position;
+
+                GameObject spawnedGameObject = Instantiate(asteroid, asteroidPosition, Quaternion.identity, transform);
+                AsteroidObject spawnedAsteroidObject = spawnedGameObject.GetComponent<AsteroidObject>();
+
+                spawnedAsteroidObject.Setup(GameManager.instance.asteroids[0], Vector3.back * asteroidSpeedMultiplier);
+
+                spawnedAsteroids.Add(spawnedAsteroidObject);
             }
-            else if (asteroid.destroyed)
+
+            // If asteroid is behind ShipStats' asteroidTarget Z position, it hit the ship
+
+            for (int i = spawnedAsteroids.Count - 1; i >= 0; i--)
             {
-                Destroy(asteroid.gameObject);
-                spawnedAsteroids.RemoveAt(i);
-            }
-            else if (asteroid.transform.position.z <= ShipStats.instance.asteroidTarget.position.z)
-            {
-                asteroid.HitShip();
-                Destroy(asteroid.gameObject);
-                spawnedAsteroids.RemoveAt(i);
+                AsteroidObject asteroid = spawnedAsteroids[i];
+
+                if (asteroid == null)
+                {
+                    spawnedAsteroids.RemoveAt(i);
+                }
+                else if (asteroid.destroyed)
+                {
+                    Destroy(asteroid.gameObject);
+                    spawnedAsteroids.RemoveAt(i);
+                }
+                else if (asteroid.transform.position.z <= ShipStats.instance.asteroidTarget.position.z)
+                {
+                    asteroid.HitShip();
+                    Destroy(asteroid.gameObject);
+                    spawnedAsteroids.RemoveAt(i);
+                }
             }
         }
     }

@@ -1,12 +1,21 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class AsteroidObject : MonoBehaviour
+public class AsteroidObject : NetworkBehaviour, INetworkSerializable
 {
     public Asteroid asteroid;
     public float health = 1.0f;
     public Vector3 velocity;
 
     public bool destroyed = false;
+
+    public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+    {
+        serializer.SerializeValue(ref asteroid);
+        serializer.SerializeValue(ref health);
+        serializer.SerializeValue(ref velocity);
+        serializer.SerializeValue(ref destroyed);
+    }
 
     public void Setup(Asteroid asteroid, Vector3 direction)
     {
@@ -24,7 +33,8 @@ public class AsteroidObject : MonoBehaviour
         }
         else if (health > asteroid.maxHealth) health = asteroid.maxHealth;
 
-        transform.position += velocity * Time.deltaTime;
+        if(NetworkManager.Singleton.IsServer)
+            transform.position += velocity * Time.deltaTime;
     }
 
     public void Damage(float damage)
