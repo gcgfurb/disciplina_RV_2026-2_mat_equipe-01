@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-public class RpcTest : NetworkBehaviour
+public class PlayerRpc : NetworkBehaviour
 {
     public override void OnNetworkSpawn() {
         if (!IsServer && IsOwner)

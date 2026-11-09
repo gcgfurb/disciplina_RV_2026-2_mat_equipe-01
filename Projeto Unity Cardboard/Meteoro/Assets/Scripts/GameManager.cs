@@ -29,9 +29,16 @@ public class GameManager : MonoBehaviour
     public void RepositionPlayer(bool isServer)
     {
         var player = GameObject.Find("Player");
+        var shipWeapon = GameObject.Find("ShipWeapon");
         if(isServer)
+        {
             player.transform.position = new Vector3(player.gameObject.transform.position.x + 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
+            shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x + 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
+        }
         else
+        {
             player.transform.position = new Vector3(player.gameObject.transform.position.x - 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
+            shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x - 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
+        }
     }
 }

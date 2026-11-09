@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6934581436046211666}
   - component: {fileID: 7161715451306663459}
   - component: {fileID: 1746474308291101251}
-  - component: {fileID: 5277050565285918924}
+  - component: {fileID: -8999521403298083602}
   m_Layer: 0
   m_Name: Player
   m_TagString: Clone
@@ -120,7 +120,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &5277050565285918924
+--- !u!114 &-8999521403298083602
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -131,7 +131,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 730e04e80469be9b1b9339b8ef657a42, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RpcTest
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRpc
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &8883758682363938922
 GameObject:

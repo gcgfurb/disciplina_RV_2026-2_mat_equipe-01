@@ -13,17 +13,24 @@ public class AsteroidManager : MonoBehaviour
     public List<AsteroidObject> spawnedAsteroids;
 
     [SerializeField] private float spawnTimeCooldown;
+    private bool thereIsNetworkFeatures;
 
     private void Awake()
     {
         spawnTimeCooldown = spawnTime;
+        var cm = GameObject.Find("ConnectionManager");
+        thereIsNetworkFeatures = cm != null;
     }
 
     private void Update()
     {
-        if(NetworkManager.Singleton.IsServer)
-        {
-            spawnTimeCooldown -= Time.deltaTime;
+        if(NetworkManager.Singleton.IsServer || !thereIsNetworkFeatures)
+            AsteroidUpdate();
+    }
+
+    private void AsteroidUpdate()
+    {
+        spawnTimeCooldown -= Time.deltaTime;
             if (spawnTimeCooldown <= 0.0f)
             {
                 spawnTimeCooldown = spawnTime;
@@ -63,6 +70,5 @@ public class AsteroidManager : MonoBehaviour
                     spawnedAsteroids.RemoveAt(i);
                 }
             }
-        }
     }
 }
