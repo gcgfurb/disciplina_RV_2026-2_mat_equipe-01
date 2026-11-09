@@ -25,4 +25,13 @@ public class GameManager : MonoBehaviour
         if (gameObject == null) return false;
         return (1 << gameObject.layer & instance.InteractableLayer) != 0;
     }
+
+    public void RepositionPlayer(bool isServer)
+    {
+        var player = GameObject.Find("Player");
+        if(isServer)
+            player.transform.position = new Vector3(player.gameObject.transform.position.x + 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
+        else
+            player.transform.position = new Vector3(player.gameObject.transform.position.x - 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
+    }
 }
