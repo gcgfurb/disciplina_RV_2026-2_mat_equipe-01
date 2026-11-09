@@ -4,26 +4,22 @@ using UnityEngine;
 public class PlayerRpc : NetworkBehaviour
 {
     public override void OnNetworkSpawn() {
-        if (!IsServer && IsOwner)
-        {
-            TestServerRpc(0, NetworkObjectId);
-        }
-    }
-
-    [Rpc(SendTo.ClientsAndHost)]
-    void TestClientRpc(int value, ulong sourceNetworkObjectId)
-    {
-        Debug.Log($"Client Received the RPC #{value} on NetworkObject #{sourceNetworkObjectId}");
-        if (IsOwner)
-        {
-            TestServerRpc(value + 1, sourceNetworkObjectId);
-        }
+        if (!IsServer)
+            RepositionClientCloneRpc(IsServer);
+        else
+            RepositionServerCloneRpc(IsServer);
     }
 
     [Rpc(SendTo.Server)]
-    void TestServerRpc(int value, ulong sourceNetworkObjectId)
+    void RepositionServerCloneRpc(bool isServer)
     {
-        Debug.Log($"Client Received the RPC #{value} on NetworkObject #{sourceNetworkObjectId}");
-        TestClientRpc(value, sourceNetworkObjectId);
+        var gm = GameObject.Find("GameManager");
+        gm.GetComponent<GameManager>().RepositionClone(isServer);
+    }
+    [Rpc(SendTo.ClientsAndHost)]
+    void RepositionClientCloneRpc(bool isServer)
+    {
+        var gm = GameObject.Find("GameManager");
+        gm.GetComponent<GameManager>().RepositionClone(isServer);
     }
 }

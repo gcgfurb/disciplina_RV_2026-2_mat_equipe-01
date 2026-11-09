@@ -11,7 +11,7 @@ public class MouseCameraMovement : MonoBehaviour
 
     private void Awake()
     {
-#if !UNITY_EDITOR
+#if UNITY_ANDROID
         Destroy(this);
         return;
 #endif

@@ -41,4 +41,16 @@ public class GameManager : MonoBehaviour
             shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x - 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
         }
     }
+    public void RepositionClone(bool isServer)
+    {
+        var clone = GameObject.FindGameObjectWithTag("Clone");
+        if(isServer)
+        {
+            clone.transform.position = new Vector3(clone.gameObject.transform.position.x - 2, 1f, clone.gameObject.transform.position.z);
+        }
+        else
+        {
+            clone.transform.position = new Vector3(clone.gameObject.transform.position.x + 2, 1f, clone.gameObject.transform.position.z);
+        }
+    }
 }
