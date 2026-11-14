@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public enum RaycastWeaponType
@@ -20,15 +21,13 @@ public class RaycastWeapon : Weapon
         if (PlayerStats.instance.currentCooldown > 0.0f) return;
         PlayerStats.instance.currentCooldown = cooldown;
 
-        if (Physics.Raycast(GameManager.instance.mainCamera.transform.position, GameManager.instance.mainCamera.transform.forward, out RaycastHit hit, range))
-        {
-            if (hit.collider.gameObject.CompareTag("Asteroid")) {
-                AsteroidObject asteroidObject = hit.collider.gameObject.GetComponent<AsteroidObject>();
+        Transform cam = GameManager.instance.mainCamera.transform;
+        int weaponIndex = System.Array.IndexOf(GameManager.instance.weapons, this);
 
-                PlayerStats.instance.shipWeapon.ShootTrace(target.transform.position, color, tracerTime);
+        // Feedback local pro atirador
+        PlayerStats.instance.shipWeapon.ShootTrace(target.transform.position, color, tracerTime);
 
-                asteroidObject.Damage(damage);
-            }
-        }
+        // A lógica inteira do tiro acontece no host/server
+        ShipLauncher.instance.FireRaycastServerRpc(weaponIndex, cam.position, cam.forward, NetworkManager.Singleton.LocalClientId);
     }
 }

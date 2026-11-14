@@ -1,9 +1,10 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class Projectile : MonoBehaviour
+public class Projectile : NetworkBehaviour
 {
     public ProjectileWeapon weapon;
-    
+
     public Vector3 velocity;
     public float life;
     public float noTurnTime;
@@ -12,16 +13,19 @@ public class Projectile : MonoBehaviour
 
     public AsteroidObject target;
 
+    private bool ended = false;
+
+    // Essa função assume que você está chamando ela apenas no host
     public void Setup(ProjectileWeapon weapon, Vector3 direction, AsteroidObject target)
     {
         this.weapon = weapon;
-        
+
         velocity = direction * weapon.speed;
         life = weapon.life;
         noTurnTime = weapon.noTurnTime;
         noTurnTimeCurrent = noTurnTime;
         turnSpeed = weapon.turnSpeed;
-        
+
         this.target = target;
 
         if (velocity.sqrMagnitude > 0.001f)
@@ -32,12 +36,14 @@ public class Projectile : MonoBehaviour
 
     private void Update()
     {
+        // Os clientes só veem o transform. Só o host roda a lógica
+        if (!IsServer || weapon == null) return;
+
         float turnMultiplier = 1.0f;
 
         if (noTurnTimeCurrent > 0.0f)
         {
             noTurnTimeCurrent -= Time.deltaTime;
-
             turnMultiplier = 1.0f - Mathf.Clamp01(noTurnTimeCurrent / noTurnTime);
         }
 
@@ -65,8 +71,22 @@ public class Projectile : MonoBehaviour
         if (life <= 0.0f) EndProjectile();
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!IsServer || ended) return;
+
+        AsteroidObject asteroid = other.GetComponentInParent<AsteroidObject>();
+        if (asteroid == null) return;
+
+        asteroid.Damage(weapon.damage);
+        EndProjectile();
+    }
+
     public void EndProjectile()
     {
-        Destroy(gameObject);
+        if (!IsServer || ended) return;
+
+        ended = true;
+        NetworkObject.Despawn(); // Garante que o tiro despawne nos clientes tbm
     }
 }

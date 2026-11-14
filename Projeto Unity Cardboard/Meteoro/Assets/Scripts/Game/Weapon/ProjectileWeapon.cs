@@ -15,14 +15,14 @@ public class ProjectileWeapon : Weapon
         if (PlayerStats.instance.currentCooldown > 0.0f) return;
         PlayerStats.instance.currentCooldown = cooldown;
 
-        GameObject spawnedGameObject = Instantiate(projectile, PlayerStats.instance.shipWeapon.barrel.position, Quaternion.identity, GameManager.instance.transform);
-        Projectile spawnedProjectile = spawnedGameObject.GetComponent<Projectile>();
-
-        Vector3 direction = (target.transform.position - PlayerStats.instance.shipWeapon.barrel.position).normalized;
-
+        Vector3 barrelPosition = PlayerStats.instance.shipWeapon.barrel.position;
+        Vector3 direction = (target.transform.position - barrelPosition).normalized;
         float spreadAngle = Random.Range(-spread, spread);
         direction = Quaternion.Euler(0f, 0f, spreadAngle) * direction;
 
-        spawnedProjectile.Setup(this, direction, target);
+        int weaponIndex = System.Array.IndexOf(GameManager.instance.weapons, (Weapon)this);
+
+        // A lógica inteira do tiro acontece no host/server
+        ShipLauncher.instance.FireProjectileServerRpc(weaponIndex, barrelPosition, direction, target.NetworkObject);
     }
 }

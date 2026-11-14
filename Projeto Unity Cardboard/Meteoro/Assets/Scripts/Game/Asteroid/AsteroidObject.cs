@@ -1,7 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 
-public class AsteroidObject : NetworkBehaviour, INetworkSerializable
+public class AsteroidObject : NetworkBehaviour
 {
     public Asteroid asteroid;
     public float health = 1.0f;
@@ -9,50 +9,70 @@ public class AsteroidObject : NetworkBehaviour, INetworkSerializable
 
     public bool destroyed = false;
 
-    public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+    private readonly NetworkVariable<int> asteroidTypeIndex = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+
+    public override void OnNetworkSpawn()
     {
-        serializer.SerializeValue(ref asteroid);
-        serializer.SerializeValue(ref health);
-        serializer.SerializeValue(ref velocity);
-        serializer.SerializeValue(ref destroyed);
+        asteroidTypeIndex.OnValueChanged += (_, newIndex) => ApplyType(newIndex);
+        ApplyType(asteroidTypeIndex.Value);
     }
 
-    public void Setup(Asteroid asteroid, Vector3 direction)
+    private void ApplyType(int index)
     {
-        this.asteroid = asteroid;
+        asteroid = GameManager.instance.asteroids[index];
+    }
+
+    // Assume que é o servidor que está spawnando ele
+    public void Setup(int typeIndex, Vector3 direction)
+    {
+        asteroidTypeIndex.Value = typeIndex;
+        ApplyType(typeIndex);
+
         health = asteroid.maxHealth;
         velocity = direction;
     }
 
     private void Update()
     {
+        if (asteroid == null) return;
+        // Só o servidor monitora o ciclo de vida do asteróide
+        if (!IsServer) return;
+
+        if (destroyed) return;
+
         if (health <= 0.0f)
         {
             DestroyAsteroid();
             return;
         }
-        else if (health > asteroid.maxHealth) health = asteroid.maxHealth;
 
-        if(NetworkManager.Singleton.IsServer)
-            transform.position += velocity * Time.deltaTime;
+        if (health > asteroid.maxHealth) health = asteroid.maxHealth;
+
+        transform.position += velocity * Time.deltaTime;
     }
 
     public void Damage(float damage)
     {
+        if (!IsServer) return;
         health -= damage;
     }
 
     private void DestroyAsteroid()
     {
-        PlayerStats.instance.AddMoney(asteroid.money);
+        if (destroyed) return;
 
+        PlayerStats.instance.AddMoney(asteroid.money);
         destroyed = true;
     }
 
     public void HitShip()
     {
-        ShipStats.instance.Damage(asteroid.damage);
+        if (!IsServer) return;
 
+        ShipStats.instance.Damage(asteroid.damage);
         destroyed = true;
     }
 
@@ -63,6 +83,8 @@ public class AsteroidObject : NetworkBehaviour, INetworkSerializable
 
     public void OnCollisionEnter(Collision collision)
     {
+        if (!IsServer) return;
+
         if (collision.gameObject.CompareTag("Projectile"))
         {
             Projectile otherProjectile = collision.gameObject.GetComponent<Projectile>();
