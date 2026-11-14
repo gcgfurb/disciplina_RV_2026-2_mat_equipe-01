@@ -19,8 +19,6 @@ public enum ControllerType
 /// </remarks>
 public class CustomCardboardReticlePointer : MonoBehaviour
 {
-    public static CustomCardboardReticlePointer instance;
-
     /// <summary>
     /// Sorting order to use for the reticle's renderer.
     /// </summary>
@@ -31,6 +29,16 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// </para></remarks>
     [Range(-32767, 32767)]
     public int ReticleSortingOrder = 32767;
+
+    /// <summary>
+    /// Mask used to indicate interactive objects.
+    /// </summary>
+    public LayerMask ReticleInteractionLayerMask = 1 << _RETICLE_INTERACTION_DEFAULT_LAYER;
+
+    /// <summary>
+    /// Default layer for interactive game objects.
+    /// </summary>
+    private const int _RETICLE_INTERACTION_DEFAULT_LAYER = 8;
 
     /// <summary>
     /// The angle in degrees defined between the 2 vectors that depart from the camera and point to
@@ -53,7 +61,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// <summary>
     /// Angle at which to expand the reticle when intersecting with an object (in degrees).
     /// </summary>
-    private const float _RETICLE_GROWTH_ANGLE = 1.0f;
+    private const float _RETICLE_GROWTH_ANGLE = 1.25f;
 
     /// <summary>
     /// Minimum distance between the camera and the reticle (in meters).
@@ -63,7 +71,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// <summary>
     /// Maximum distance between the camera and the reticle (in meters).
     /// </summary>
-    private const float _RETICLE_MAX_DISTANCE = 100.0f;
+    private const float _RETICLE_MAX_DISTANCE = 20.0f;
 
     /// <summary>
     /// Number of segments making the reticle circle.
@@ -120,11 +128,6 @@ public class CustomCardboardReticlePointer : MonoBehaviour
 
     private bool _timeTriggerActivated = false;
 
-    private void Awake()
-    {
-        instance = this;
-    }
-
     /// <summary>
     /// Start is called before the first frame update.
     /// </summary>
@@ -144,14 +147,15 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     private void Update()
     {
         // Casts ray towards camera's forward direction, to detect if a GameObject is being gazed at.
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, _RETICLE_MAX_DISTANCE))
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, transform.forward, out hit, _RETICLE_MAX_DISTANCE))
         {
             // GameObject detected in front of the camera.
             if (_gazedAtObject != hit.transform.gameObject)
             {
                 // New GameObject.
 
-                if (GameManager.IsInteractable(_gazedAtObject))
+                if (IsInteractive(_gazedAtObject))
                 {
                     _gazedAtObject?.SendMessage("OnPointerExit", SendMessageOptions.DontRequireReceiver);
                 }
@@ -160,19 +164,19 @@ public class CustomCardboardReticlePointer : MonoBehaviour
                 _timeTriggerActivated = false;
                 _gazedAtObject = hit.transform.gameObject;
 
-                if (GameManager.IsInteractable(_gazedAtObject))
+                if (IsInteractive(_gazedAtObject))
                 {
                     _gazedAtObject?.SendMessage("OnPointerEnter", SendMessageOptions.DontRequireReceiver);
                 }
             }
 
-            SetParams(hit.distance, GameManager.IsInteractable(_gazedAtObject));
+            SetParams(hit.distance, IsInteractive(_gazedAtObject));
 
             // Click with time trigger if using ControllerType.Timer.
             if (controllerType == ControllerType.Timer && _timeTriggerCurrent >= timeTriggerTimeS)
             {
                 _timeTriggerActivated = true;
-                if (GameManager.IsInteractable(_gazedAtObject))
+                if (IsInteractive(_gazedAtObject))
                 {
                     _gazedAtObject?.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
                 }
@@ -181,7 +185,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         else
         {
             // No GameObject detected in front of the camera.
-            if (GameManager.IsInteractable(_gazedAtObject))
+            if (IsInteractive(_gazedAtObject))
             {
                 _gazedAtObject?.SendMessage("OnPointerExit", SendMessageOptions.DontRequireReceiver);
             }
@@ -194,13 +198,13 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         // Checks for screen touches if using ControllerType.Touch.
         if (controllerType == ControllerType.Touch)
         {
-#if !UNITY_ANDROID
+#if UNITY_EDITOR
             if (Google.XR.Cardboard.Api.IsTriggerPressed || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
 #else
             if (Google.XR.Cardboard.Api.IsTriggerPressed)
 #endif
             {
-                if (GameManager.IsInteractable(_gazedAtObject))
+                if (IsInteractive(_gazedAtObject))
                 {
                     _gazedAtObject?.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
                 }
@@ -208,12 +212,6 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         }
 
         UpdateDiameters();
-    }
-
-    public Vector3 GetPointerPosition()
-    {
-        if (_gazedAtObject != null) return _gazedAtObject.transform.position;
-        else return transform.position + transform.forward * _RETICLE_MAX_DISTANCE;
     }
 
     /// <summary>
@@ -246,7 +244,7 @@ public class CustomCardboardReticlePointer : MonoBehaviour
 
         float fill = 0f;
 
-        if (controllerType == ControllerType.Timer && timeTriggerTimeS > 0f && GameManager.IsInteractable(_gazedAtObject))
+        if (controllerType == ControllerType.Timer && timeTriggerTimeS > 0f && IsInteractive(_gazedAtObject))
         {
             fill = Mathf.Clamp01(_timeTriggerCurrent / timeTriggerTimeS);
         }
@@ -364,5 +362,17 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         mesh.vertices = vertices;
         mesh.triangles = indices;
         mesh.RecalculateBounds();
+    }
+
+    /// <summary>
+    /// Evaluates if the provided GameObject is interactive based on its layer.
+    /// </summary>
+    ///
+    /// <param name="gameObject">The game object on which to check if its layer is interactive.</param>
+    ///
+    /// <returns>Whether or not a GameObject's layer is interactive.</returns>
+    private bool IsInteractive(GameObject gameObject)
+    {
+        return (1 << gameObject?.layer & ReticleInteractionLayerMask) != 0;
     }
 }
