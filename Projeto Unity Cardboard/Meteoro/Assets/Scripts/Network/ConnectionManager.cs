@@ -5,9 +5,9 @@ using UnityEngine.UIElements;
 public class ConnectionManager : NetworkBehaviour
 {
     VisualElement rootVisualElement;
-    //Button hostButton;
+    Button hostButton;
     Button clientButton;
-    Button serverButton;
+    //Button serverButton;
     //Button moveButton;
     Label statusLabel;
 
@@ -16,22 +16,22 @@ public class ConnectionManager : NetworkBehaviour
         var uiDocument = GetComponent<UIDocument>();
         rootVisualElement = uiDocument.rootVisualElement;
 
-        //hostButton = CreateButton("HostButton", "Host");
+        hostButton = CreateButton("HostButton", "Host");
         clientButton = CreateButton("ClientButton", "Client");
-        serverButton = CreateButton("ServerButton", "Server");
+        //serverButton = CreateButton("ServerButton", "Server");
         //moveButton = CreateButton("MoveButton", "Move");
         statusLabel = CreateLabel("StatusLabel", "Not Connected");
 
         rootVisualElement.Clear();
-        //rootVisualElement.Add(hostButton);
+        rootVisualElement.Add(hostButton);
         rootVisualElement.Add(clientButton);
-        rootVisualElement.Add(serverButton);
+        //rootVisualElement.Add(serverButton);
         //rootVisualElement.Add(moveButton);
         rootVisualElement.Add(statusLabel);
 
-        //hostButton.clicked += OnHostButtonClicked;
+        hostButton.clicked += OnHostButtonClicked;
         clientButton.clicked += OnClientButtonClicked;
-        serverButton.clicked += OnServerButtonClicked;
+        //serverButton.clicked += OnServerButtonClicked;
         //moveButton.clicked += SubmitNewPosition;
     }
 
@@ -42,18 +42,18 @@ public class ConnectionManager : NetworkBehaviour
 
     void OnDisable()
     {
-        //hostButton.clicked -= OnHostButtonClicked;
+        hostButton.clicked -= OnHostButtonClicked;
         clientButton.clicked -= OnClientButtonClicked;
-        serverButton.clicked -= OnServerButtonClicked;
+        //serverButton.clicked -= OnServerButtonClicked;
         //moveButton.clicked -= SubmitNewPosition;
     }
 
-    /* void OnHostButtonClicked()
+    void OnHostButtonClicked()
     {
         var gm = GameObject.Find("GameManager");
-        gm.GetComponent<GameManager>().RepositionPlayerHost();
+        gm.GetComponent<GameManager>().RepositionPlayer(true);
         NetworkManager.Singleton.StartHost();
-    } */
+    }
 
 
     void OnClientButtonClicked()
@@ -130,9 +130,9 @@ public class ConnectionManager : NetworkBehaviour
 
     void SetStartButtons(bool state)
     {
-        //hostButton.style.display = state ? DisplayStyle.Flex : DisplayStyle.None;
+        hostButton.style.display = state ? DisplayStyle.Flex : DisplayStyle.None;
         clientButton.style.display = state ? DisplayStyle.Flex : DisplayStyle.None;
-        serverButton.style.display = state ? DisplayStyle.Flex : DisplayStyle.None;
+        //serverButton.style.display = state ? DisplayStyle.Flex : DisplayStyle.None;
     }
 
     /* void SetMoveButton(bool state)
