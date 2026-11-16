@@ -194,10 +194,10 @@ public class CustomCardboardReticlePointer : MonoBehaviour
         // Checks for screen touches if using ControllerType.Touch.
         if (controllerType == ControllerType.Touch)
         {
-#if !UNITY_ANDROID
-            if (Google.XR.Cardboard.Api.IsTriggerPressed || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-#else
+#if UNITY_ANDROID && !UNITY_EDITOR
             if (Google.XR.Cardboard.Api.IsTriggerPressed)
+#else
+            if (Google.XR.Cardboard.Api.IsTriggerPressed || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
 #endif
             {
                 if (GameManager.IsInteractable(_gazedAtObject))

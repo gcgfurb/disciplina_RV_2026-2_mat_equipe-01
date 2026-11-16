@@ -19,30 +19,29 @@ public class ConnectionManager : NetworkBehaviour
         if (ignoreMultiplayer)
         {
             startedForcedMultiplayer = false;
+            return;
         }
-        else
-        {
-            var uiDocument = GetComponent<UIDocument>();
-            rootVisualElement = uiDocument.rootVisualElement;
 
-            hostButton = CreateButton("HostButton", "Host");
-            clientButton = CreateButton("ClientButton", "Client");
-            //serverButton = CreateButton("ServerButton", "Server");
-            //moveButton = CreateButton("MoveButton", "Move");
-            statusLabel = CreateLabel("StatusLabel", "Not Connected");
+        var uiDocument = GetComponent<UIDocument>();
+        rootVisualElement = uiDocument.rootVisualElement;
 
-            rootVisualElement.Clear();
-            rootVisualElement.Add(hostButton);
-            rootVisualElement.Add(clientButton);
-            //rootVisualElement.Add(serverButton);
-            //rootVisualElement.Add(moveButton);
-            rootVisualElement.Add(statusLabel);
+        hostButton = CreateButton("HostButton", "Host");
+        clientButton = CreateButton("ClientButton", "Client");
+        //serverButton = CreateButton("ServerButton", "Server");
+        //moveButton = CreateButton("MoveButton", "Move");
+        statusLabel = CreateLabel("StatusLabel", "Not Connected");
 
-            hostButton.clicked += OnHostButtonClicked;
-            clientButton.clicked += OnClientButtonClicked;
-            //serverButton.clicked += OnServerButtonClicked;
-            //moveButton.clicked += SubmitNewPosition;
-        }
+        rootVisualElement.Clear();
+        rootVisualElement.Add(hostButton);
+        rootVisualElement.Add(clientButton);
+        //rootVisualElement.Add(serverButton);
+        //rootVisualElement.Add(moveButton);
+        rootVisualElement.Add(statusLabel);
+
+        hostButton.clicked += OnHostButtonClicked;
+        clientButton.clicked += OnClientButtonClicked;
+        //serverButton.clicked += OnServerButtonClicked;
+        //moveButton.clicked += SubmitNewPosition;
     }
 
     void Update()
@@ -52,6 +51,8 @@ public class ConnectionManager : NetworkBehaviour
 
     void OnDisable()
     {
+        if (ignoreMultiplayer) return;
+
         hostButton.clicked -= OnHostButtonClicked;
         clientButton.clicked -= OnClientButtonClicked;
         //serverButton.clicked -= OnServerButtonClicked;

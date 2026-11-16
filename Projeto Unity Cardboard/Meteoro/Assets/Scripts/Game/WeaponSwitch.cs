@@ -52,17 +52,17 @@ public class WeaponSwitch : MonoBehaviour
     {
         if (!unlocked)
         {
-            text.text = weapon.name + "\n Costs: " + weapon.cost;
+            text.text = weapon.weaponName + "\n Costs: " + weapon.cost;
         }
         else
         {
             if (!equipped)
             {
-                text.text = weapon.name + "\n Unlocked";
+                text.text = weapon.weaponName + "\n Unlocked";
             }
             else
             {
-                text.text = weapon.name + "\n Equipped";
+                text.text = weapon.weaponName + "\n Equipped";
             }
         }
     }

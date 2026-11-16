@@ -7,8 +7,12 @@ public class AsteroidManager : MonoBehaviour
     [SerializeField] private GameObject asteroid;
 
     public float spawnTime = 1.0f;
-    public float spawnVolumeSideLength = 10.0f;
     public float asteroidSpeedMultiplier = 1.0f;
+
+    public float spawnVolumeLengthSides = 20.0f;
+
+    public float targetAreaLengthX = 16.0f;
+    public float targetAreaLengthY = 3.0f;
 
     public List<AsteroidObject> spawnedAsteroids;
 
@@ -35,8 +39,8 @@ public class AsteroidManager : MonoBehaviour
             spawnTimeCooldown = spawnTime;
 
             Vector3 asteroidPosition =
-                new Vector3(Random.value * spawnVolumeSideLength, Random.value * spawnVolumeSideLength, Random.value * spawnVolumeSideLength) -
-                new Vector3(spawnVolumeSideLength / 2.0f, spawnVolumeSideLength / 2.0f, spawnVolumeSideLength / 2.0f) +
+                new Vector3(Random.value * spawnVolumeLengthSides, Random.value * spawnVolumeLengthSides, Random.value * spawnVolumeLengthSides) -
+                new Vector3(spawnVolumeLengthSides / 2.0f, spawnVolumeLengthSides / 2.0f, spawnVolumeLengthSides / 2.0f) +
                 transform.position;
 
             GameObject spawnedGameObject = Instantiate(asteroid, asteroidPosition, Quaternion.identity, transform);
@@ -45,8 +49,13 @@ public class AsteroidManager : MonoBehaviour
             if (netObj != null && NetworkManager.Singleton != null)
                 netObj.Spawn(true);
 
+            Vector3 targetPoint = 
+                new Vector3(Random.value * targetAreaLengthX, Random.value * targetAreaLengthY, ShipStats.instance.asteroidTarget.transform.position.z) -
+                new Vector3(targetAreaLengthX / 2.0f, targetAreaLengthY / 2.0f, 0);
+            Vector3 targetDirection = (targetPoint - asteroidPosition).normalized;
+
             AsteroidObject spawnedAsteroidObject = spawnedGameObject.GetComponent<AsteroidObject>();
-            spawnedAsteroidObject.Setup(0, Vector3.back * asteroidSpeedMultiplier);
+            spawnedAsteroidObject.Setup(0, targetDirection * asteroidSpeedMultiplier);
 
             spawnedAsteroids.Add(spawnedAsteroidObject);
         }
