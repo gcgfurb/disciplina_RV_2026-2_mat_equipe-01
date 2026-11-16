@@ -48,7 +48,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 50
+  controlID: 40
   draggingID: 0
 --- !u!114 &3
 MonoBehaviour:
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 51
+  controlID: 96
   draggingID: 0
 --- !u!114 &10
 MonoBehaviour:
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 42
+  controlID: 97
   draggingID: 0
 --- !u!114 &11
 MonoBehaviour:
@@ -626,16 +626,15 @@ MonoBehaviour:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 79}
+    scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 59084
+    - m_Data: 59498
     m_LastClickedID:
-      m_Data: 59084
+      m_Data: 59498
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 59498
-    - m_Data: 59500
-    - m_Data: 59502
+    - m_Data: 63326
+    - m_Data: 63328
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -668,9 +667,8 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 59498
-    - m_Data: 59500
-    - m_Data: 59502
+    - m_Data: 63326
+    - m_Data: 63328
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -698,9 +696,9 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 58916
-    m_LastClickedInstanceID: 58916
-    m_HadKeyboardFocusLastEvent: 0
+    - m_Data: 59498
+    m_LastClickedInstanceID: 59498
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -719,7 +717,7 @@ MonoBehaviour:
       m_OriginalEventType: 11
       m_IsRenamingFilename: 1
       m_TrimLeadingAndTrailingWhitespace: 0
-      m_ClientGUIView: {fileID: 0}
+      m_ClientGUIView: {fileID: 5}
     m_CreateAssetUtility:
       m_EndAction: {fileID: 0}
       m_InstanceID: 0
@@ -730,7 +728,7 @@ MonoBehaviour:
     m_ScrollPosition: {x: 0, y: 0}
     m_GridSize: 64
   m_SkipHiddenPackages: 0
-  m_DirectoriesAreaWidth: 207
+  m_DirectoriesAreaWidth: 188
 --- !u!114 &14
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -776,7 +774,7 @@ MonoBehaviour:
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectInstanceID: -1
-  m_LastVerticalScrollValue: 108
+  m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:
@@ -827,10 +825,14 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -3130
-      - m_Data: -1344
-      - m_Data: 58758
-      - m_Data: 58798
+      - m_Data: -14510
+      - m_Data: -12314
+      - m_Data: -12118
+      - m_Data: -3648
+      - m_Data: -1390
+      - m_Data: -12
+      - m_Data: 59976
+      - m_Data: 60016
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1161,7 +1163,7 @@ MonoBehaviour:
       displayed: 1
       id: Network Visualization
       index: 6
-      contents: '{"m_Layout":4,"m_Collapsed":false,"m_Folded":true,"m_Floating":false,"m_FloatingSnapOffset":{"x":0.0,"y":0.0},"m_SnapOffsetDelta":{"x":0.0,"y":0.0},"m_FloatingSnapCorner":0,"m_Size":{"x":0.0,"y":0.0},"m_SizeOverridden":false}'
+      contents: '{"m_Layout":4,"m_Collapsed":false,"m_Folded":false,"m_Floating":false,"m_FloatingSnapOffset":{"x":0.0,"y":0.0},"m_SnapOffsetDelta":{"x":0.0,"y":0.0},"m_FloatingSnapCorner":0,"m_Size":{"x":0.0,"y":0.0},"m_SizeOverridden":false}'
       floating: 0
       collapsed: 0
       snapOffset: {x: 0, y: 0}
@@ -1311,9 +1313,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 33.810394, y: 7.662469, z: 22.745586}
+    m_Target: {x: -2.9549007, y: 0.5222194, z: 1.391365}
     speed: 2
-    m_Value: {x: 33.810394, y: 7.662469, z: 22.745586}
+    m_Value: {x: -2.9549007, y: 0.5222194, z: 1.391365}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1359,9 +1361,9 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: 0.011956464, y: 0.73686814, z: 0.013036766, w: -0.6758052}
+    m_Target: {x: -0.08556563, y: 0.83140016, z: -0.13358253, w: -0.53255105}
     speed: 2
-    m_Value: {x: 0.011956464, y: 0.7368682, z: 0.013036766, w: -0.6758052}
+    m_Value: {x: -0.085565515, y: 0.8313991, z: -0.13358235, w: -0.53255033}
   m_Size:
     m_Target: 6.0261106
     speed: 2
