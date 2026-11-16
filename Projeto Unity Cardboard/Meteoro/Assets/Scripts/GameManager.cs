@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public LayerMask InteractableLayer;
 
     [Header("Scriptable Objects")]
+    public int startingWeaponIndex = 0;
     public Weapon[] weapons;
 
     public Asteroid[] asteroids;
@@ -33,13 +34,13 @@ public class GameManager : MonoBehaviour
         var shipWeapon = GameObject.Find("ShipWeapon");
         if(isHost)
         {
-            player.transform.position = new Vector3(player.gameObject.transform.position.x + 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
-            shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x + 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
+            player.transform.position = new Vector3(player.transform.position.x + 4, player.transform.position.y, player.transform.position.z);
+            shipWeapon.transform.position = new Vector3(shipWeapon.transform.position.x + 4, shipWeapon.transform.position.y, shipWeapon.transform.position.z);
         }
         else
         {
-            player.transform.position = new Vector3(player.gameObject.transform.position.x - 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
-            shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x - 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
+            player.transform.position = new Vector3(player.transform.position.x - 4, player.transform.position.y, player.transform.position.z);
+            shipWeapon.transform.position = new Vector3(shipWeapon.transform.position.x - 4, shipWeapon.transform.position.y, shipWeapon.transform.position.z);
         }
     }
     public void RepositionClone(bool isHost)
@@ -47,7 +48,7 @@ public class GameManager : MonoBehaviour
         var clone = GameObject.FindGameObjectsWithTag("Clone").Last();
         if(isHost)
         {
-            clone.transform.position = new Vector3(clone.gameObject.transform.position.x + 2, 1f, clone.gameObject.transform.position.z);
+            clone.transform.position = new Vector3(clone.transform.position.x + 4, 1f, clone.transform.position.z);
         }
         else
         {

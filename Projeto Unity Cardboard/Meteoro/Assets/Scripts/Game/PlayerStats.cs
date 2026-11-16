@@ -13,10 +13,14 @@ public class PlayerStats : MonoBehaviour
 
     public float currentCooldown = 0.0f;
 
-    private void Start()
+    private void Awake()
     {
         instance = this;
-        equippedWeapon = GameManager.instance.weapons[0];
+    }
+
+    private void Start()
+    {
+        equippedWeapon = GameManager.instance.weapons[GameManager.instance.startingWeaponIndex];
     }
 
     public void AddMoney(long money)

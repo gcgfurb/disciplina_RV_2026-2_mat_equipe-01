@@ -17,7 +17,7 @@ public class WeaponSwitch : MonoBehaviour
 
     private void Start()
     {
-        equipped = unlocked = (weapon == PlayerStats.instance.equippedWeapon);
+        equipped = unlocked = (weapon == GameManager.instance.weapons[GameManager.instance.startingWeaponIndex]);
         UpdateText();
     }
 
