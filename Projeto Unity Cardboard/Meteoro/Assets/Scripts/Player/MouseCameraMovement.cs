@@ -11,7 +11,7 @@ public class MouseCameraMovement : MonoBehaviour
 
     private void Awake()
     {
-#if UNITY_ANDROID
+#if UNITY_ANDROID && !UNITY_EDITOR
         Destroy(this);
         return;
 #endif
@@ -30,7 +30,7 @@ public class MouseCameraMovement : MonoBehaviour
 
     private void Update()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
             LockCursor();
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
