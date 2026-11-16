@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -26,11 +27,11 @@ public class GameManager : MonoBehaviour
         return (1 << gameObject.layer & instance.InteractableLayer) != 0;
     }
 
-    public void RepositionPlayer(bool isServer)
+    public void RepositionPlayer(bool isHost)
     {
         var player = GameObject.Find("Player");
         var shipWeapon = GameObject.Find("ShipWeapon");
-        if(isServer)
+        if(isHost)
         {
             player.transform.position = new Vector3(player.gameObject.transform.position.x + 2, player.gameObject.transform.position.y, player.gameObject.transform.position.z);
             shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x + 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
@@ -41,16 +42,16 @@ public class GameManager : MonoBehaviour
             shipWeapon.transform.position = new Vector3(shipWeapon.gameObject.transform.position.x - 2, shipWeapon.gameObject.transform.position.y, shipWeapon.gameObject.transform.position.z);
         }
     }
-    public void RepositionClone(bool isServer)
+    public void RepositionClone(bool isHost)
     {
-        var clone = GameObject.FindGameObjectWithTag("Clone");
-        if(isServer)
+        var clone = GameObject.FindGameObjectsWithTag("Clone").Last();
+        if(isHost)
         {
-            clone.transform.position = new Vector3(clone.gameObject.transform.position.x - 2, 1f, clone.gameObject.transform.position.z);
+            clone.transform.position = new Vector3(clone.gameObject.transform.position.x + 2, 1f, clone.gameObject.transform.position.z);
         }
         else
         {
-            clone.transform.position = new Vector3(clone.gameObject.transform.position.x + 2, 1f, clone.gameObject.transform.position.z);
+            clone.transform.position = new Vector3(clone.gameObject.transform.position.x - 2, 1f, clone.gameObject.transform.position.z);
         }
     }
 }
