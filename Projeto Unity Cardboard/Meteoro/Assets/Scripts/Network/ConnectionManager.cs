@@ -4,6 +4,9 @@ using UnityEngine.UIElements;
 
 public class ConnectionManager : NetworkBehaviour
 {
+    [SerializeField]
+    private bool ignoreMultiplayer;
+    private bool startedForcedMultiplayer;
     VisualElement rootVisualElement;
     Button hostButton;
     Button clientButton;
@@ -13,26 +16,33 @@ public class ConnectionManager : NetworkBehaviour
 
     void OnEnable()
     {
-        var uiDocument = GetComponent<UIDocument>();
-        rootVisualElement = uiDocument.rootVisualElement;
+        if (ignoreMultiplayer)
+        {
+            startedForcedMultiplayer = false;
+        }
+        else
+        {
+            var uiDocument = GetComponent<UIDocument>();
+            rootVisualElement = uiDocument.rootVisualElement;
 
-        hostButton = CreateButton("HostButton", "Host");
-        clientButton = CreateButton("ClientButton", "Client");
-        //serverButton = CreateButton("ServerButton", "Server");
-        //moveButton = CreateButton("MoveButton", "Move");
-        statusLabel = CreateLabel("StatusLabel", "Not Connected");
+            hostButton = CreateButton("HostButton", "Host");
+            clientButton = CreateButton("ClientButton", "Client");
+            //serverButton = CreateButton("ServerButton", "Server");
+            //moveButton = CreateButton("MoveButton", "Move");
+            statusLabel = CreateLabel("StatusLabel", "Not Connected");
 
-        rootVisualElement.Clear();
-        rootVisualElement.Add(hostButton);
-        rootVisualElement.Add(clientButton);
-        //rootVisualElement.Add(serverButton);
-        //rootVisualElement.Add(moveButton);
-        rootVisualElement.Add(statusLabel);
+            rootVisualElement.Clear();
+            rootVisualElement.Add(hostButton);
+            rootVisualElement.Add(clientButton);
+            //rootVisualElement.Add(serverButton);
+            //rootVisualElement.Add(moveButton);
+            rootVisualElement.Add(statusLabel);
 
-        hostButton.clicked += OnHostButtonClicked;
-        clientButton.clicked += OnClientButtonClicked;
-        //serverButton.clicked += OnServerButtonClicked;
-        //moveButton.clicked += SubmitNewPosition;
+            hostButton.clicked += OnHostButtonClicked;
+            clientButton.clicked += OnClientButtonClicked;
+            //serverButton.clicked += OnServerButtonClicked;
+            //moveButton.clicked += SubmitNewPosition;
+        }
     }
 
     void Update()
@@ -74,7 +84,7 @@ public class ConnectionManager : NetworkBehaviour
 
     private void OnClientConnected(ulong clientId)
     {
-        if(clientId == NetworkManager.Singleton.LocalClientId)
+        if (clientId == NetworkManager.Singleton.LocalClientId)
         {
             // rpc call or smth
         }
@@ -106,15 +116,21 @@ public class ConnectionManager : NetworkBehaviour
 
     void UpdateUI()
     {
-        if (NetworkManager.Singleton == null)
+        if (ignoreMultiplayer)
+        {
+            if(!startedForcedMultiplayer && NetworkManager.Singleton.didAwake)
+            {
+                NetworkManager.Singleton.StartHost();
+                startedForcedMultiplayer = true;
+            }
+        }
+        else if (NetworkManager.Singleton == null)
         {
             SetStartButtons(false);
             //SetMoveButton(false);
             SetStatusText("NetworkManager not found");
-            return;
         }
-
-        if (!NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer)
+        else if (!NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer)
         {
             SetStartButtons(true);
             //SetMoveButton(false);

@@ -4568,6 +4568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConnectionManager
   ShowTopMostFoldoutHeaderGroup: 1
+  ignoreMultiplayer: 1
 --- !u!114 &1551034111
 MonoBehaviour:
   m_ObjectHideFlags: 0
