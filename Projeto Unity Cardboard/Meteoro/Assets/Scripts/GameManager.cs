@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public LayerMask InteractableLayer;
 
     [Header("Scriptable Objects")]
+    public int startingWeaponIndex = 0;
     public Weapon[] weapons;
 
     public Asteroid[] asteroids;
