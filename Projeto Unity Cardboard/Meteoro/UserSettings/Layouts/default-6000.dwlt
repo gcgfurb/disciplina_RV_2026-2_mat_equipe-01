@@ -48,7 +48,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 39
+  controlID: 41
   draggingID: 0
 --- !u!114 &3
 MonoBehaviour:
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 40
+  controlID: 42
   draggingID: 0
 --- !u!114 &10
 MonoBehaviour:
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 41
+  controlID: 43
   draggingID: 0
 --- !u!114 &11
 MonoBehaviour:
@@ -628,9 +628,9 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 79}
     m_SelectedIDs:
-    - m_Data: 60356
+    - m_Data: 60374
     m_LastClickedID:
-      m_Data: 60356
+      m_Data: 60374
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 60372
@@ -711,7 +711,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 1
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -838,20 +838,7 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -31726
-      - m_Data: -31394
-      - m_Data: -30370
-      - m_Data: -30292
-      - m_Data: -15874
-      - m_Data: -10826
-      - m_Data: -6524
-      - m_Data: -5222
-      - m_Data: -2640
-      - m_Data: -1358
-      - m_Data: 60604
-      - m_Data: 60756
-      - m_Data: 65952
-      - m_Data: 70786
+      - m_Data: -1356
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1332,9 +1319,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 2.806707, y: 1.3673574, z: 9.288531}
+    m_Target: {x: 15.14712, y: 7.8477936, z: 6.892288}
     speed: 2
-    m_Value: {x: 2.806707, y: 1.3673574, z: 9.288531}
+    m_Value: {x: 15.14712, y: 7.8477936, z: 6.892288}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1380,9 +1367,9 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.02319075, y: 0.8968289, z: -0.047417723, w: -0.43919408}
+    m_Target: {x: -0.05930447, y: 0.8898702, z: -0.12116077, w: -0.435789}
     speed: 2
-    m_Value: {x: -0.023190986, y: 0.89683795, z: -0.047418196, w: -0.43919852}
+    m_Value: {x: -0.059305124, y: 0.88988006, z: -0.1211621, w: -0.4357938}
   m_Size:
     m_Target: 1.7878425
     speed: 2
