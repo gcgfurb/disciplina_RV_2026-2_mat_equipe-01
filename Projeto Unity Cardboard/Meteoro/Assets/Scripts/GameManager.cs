@@ -8,9 +8,6 @@ public class GameManager : MonoBehaviour
     [Header("References")]
     public Camera mainCamera;
 
-    [Header("Configuration")]
-    public LayerMask InteractableLayer;
-
     [Header("Scriptable Objects")]
     public int startingWeaponIndex = 0;
     public Weapon[] weapons;
@@ -25,7 +22,7 @@ public class GameManager : MonoBehaviour
     public static bool IsInteractable(GameObject gameObject)
     {
         if (gameObject == null) return false;
-        return (1 << gameObject.layer & instance.InteractableLayer) != 0;
+        return (1 << gameObject.layer & CustomCardboardReticlePointer.instance.InteractableLayer) != 0;
     }
 
     public void RepositionPlayer(bool isHost)

@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// <summary>
 /// Controller type for interactions in the game. Camera is controlled with Gyroscope or, in editor, with Mouse.
@@ -8,7 +10,6 @@ public enum ControllerType
 {
     Touch = 0,      // Tap on screen. In editor, overriden to Left mouse button
     Timer = 1,      // Look for n seconds
-    Controller = 2, // Click on controller
 }
 
 /// <summary>
@@ -110,6 +111,9 @@ public class CustomCardboardReticlePointer : MonoBehaviour
     /// </summary>
     private float _reticleOuterDiameter;
 
+    [Header("Configuration")]
+    public LayerMask InteractableLayer;
+
     [Space]
     public ControllerType controllerType = ControllerType.Touch;
     [Space]
@@ -151,19 +155,13 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             {
                 // New GameObject.
 
-                if (GameManager.IsInteractable(_gazedAtObject))
-                {
-                    _gazedAtObject?.SendMessage("OnPointerExit", SendMessageOptions.DontRequireReceiver);
-                }
+                TrySendMessage(_gazedAtObject, "OnPointerExit");
 
                 _timeTriggerCurrent = 0.0f;
                 _timeTriggerActivated = false;
                 _gazedAtObject = hit.transform.gameObject;
 
-                if (GameManager.IsInteractable(_gazedAtObject))
-                {
-                    _gazedAtObject?.SendMessage("OnPointerEnter", SendMessageOptions.DontRequireReceiver);
-                }
+                TrySendMessage(_gazedAtObject, "OnPointerEnter");
             }
 
             SetParams(hit.distance, GameManager.IsInteractable(_gazedAtObject));
@@ -172,19 +170,13 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             if (controllerType == ControllerType.Timer && _timeTriggerCurrent >= timeTriggerTimeS)
             {
                 _timeTriggerActivated = true;
-                if (GameManager.IsInteractable(_gazedAtObject))
-                {
-                    _gazedAtObject?.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
-                }
+                TrySendMessage(_gazedAtObject, "OnPointerClick");
             }
         }
         else
         {
             // No GameObject detected in front of the camera.
-            if (GameManager.IsInteractable(_gazedAtObject))
-            {
-                _gazedAtObject?.SendMessage("OnPointerExit", SendMessageOptions.DontRequireReceiver);
-            }
+            TrySendMessage(_gazedAtObject, "OnPointerExit");
 
             _timeTriggerActivated = false;
             _gazedAtObject = null;
@@ -200,20 +192,31 @@ public class CustomCardboardReticlePointer : MonoBehaviour
             if (Google.XR.Cardboard.Api.IsTriggerPressed || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
 #endif
             {
-                if (GameManager.IsInteractable(_gazedAtObject))
-                {
-                    _gazedAtObject?.SendMessage("OnPointerClick", SendMessageOptions.DontRequireReceiver);
-                }
+                TrySendMessage(_gazedAtObject, "OnPointerClick");
             }
         }
 
         UpdateDiameters();
     }
 
+    /// <summary>
+    /// Gets the pointer world position
+    /// </summary>
     public Vector3 GetPointerPosition()
     {
         if (_gazedAtObject != null) return _gazedAtObject.transform.position;
         else return transform.position + transform.forward * _RETICLE_MAX_DISTANCE;
+    }
+
+    /// <summary>
+    /// Sends message to gameObject if it IsInteractable
+    /// </summary>
+    private void TrySendMessage(GameObject gameObject, string message)
+    {
+        if (GameManager.IsInteractable(gameObject))
+        {
+            _gazedAtObject.SendMessage(message, new PointerEventData(null), SendMessageOptions.DontRequireReceiver);
+        }
     }
 
     /// <summary>
