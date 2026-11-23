@@ -5,6 +5,7 @@ public class ProjectileWeapon : Weapon
 {
     [Space]
     public GameObject projectile = null;
+    public Color color = Color.white;
     public float speed = 10.0f;
     public float life = 3.0f;
     public float noTurnTime = 0.3f;

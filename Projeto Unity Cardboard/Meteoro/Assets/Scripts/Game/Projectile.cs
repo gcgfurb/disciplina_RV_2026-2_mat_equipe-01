@@ -1,5 +1,5 @@
-using UnityEngine;
 using Unity.Netcode;
+using UnityEngine;
 
 public class Projectile : NetworkBehaviour
 {
@@ -19,6 +19,9 @@ public class Projectile : NetworkBehaviour
     public void Setup(ProjectileWeapon weapon, Vector3 direction, AsteroidObject target)
     {
         this.weapon = weapon;
+
+        MeshRenderer renderer = GetComponent<MeshRenderer>();
+        renderer.material.color = weapon.color;
 
         velocity = direction * weapon.speed;
         life = weapon.life;
