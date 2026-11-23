@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: MetralhadoraGiratoria
   m_EditorClassIdentifier: Assembly-CSharp::RaycastWeapon
   weaponName: "Metralhadora Girat\xF3ria"
-  damage: 2
-  cooldown: 0.1
+  damage: 1
+  cooldown: 0.08
   spread: 0
   cost: 10
   range: 1000
   color: {r: 1, g: 0.5187079, b: 0, a: 1}
-  tracerTime: 0.08
-  raycastWeaponType: 0
+  tracerTime: 0.06

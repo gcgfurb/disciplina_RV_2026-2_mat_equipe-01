@@ -5,6 +5,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
+    public float gameTime = 0.0f;
+
     [Header("References")]
     public Camera mainCamera;
 
@@ -51,5 +53,10 @@ public class GameManager : MonoBehaviour
         {
             clone.transform.position = new Vector3(clone.gameObject.transform.position.x - 2, 1f, clone.gameObject.transform.position.z);
         }
+    }
+
+    private void Update()
+    {
+        gameTime += Time.deltaTime;
     }
 }
