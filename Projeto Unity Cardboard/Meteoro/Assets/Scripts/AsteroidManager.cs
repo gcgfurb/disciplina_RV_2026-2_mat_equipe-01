@@ -43,7 +43,7 @@ public class AsteroidManager : MonoBehaviour
                 new Vector3(spawnVolumeLengthSides / 2.0f, spawnVolumeLengthSides / 2.0f, spawnVolumeLengthSides / 2.0f) +
                 transform.position;
 
-            GameObject spawnedGameObject = Instantiate(asteroid, asteroidPosition, Quaternion.identity, transform);
+            GameObject spawnedGameObject = Instantiate(asteroid, asteroidPosition, Quaternion.identity);
 
             NetworkObject netObj = spawnedGameObject.GetComponent<NetworkObject>();
             if (netObj != null && NetworkManager.Singleton != null)

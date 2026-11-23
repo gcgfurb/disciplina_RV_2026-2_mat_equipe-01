@@ -59,7 +59,7 @@ public class ConnectionManager : NetworkBehaviour
         //moveButton.clicked -= SubmitNewPosition;
     }
 
-    void OnHostButtonClicked()
+    public void OnHostButtonClicked()
     {
         var gm = GameObject.Find("GameManager");
         gm.GetComponent<GameManager>().RepositionPlayer(true);
@@ -67,7 +67,7 @@ public class ConnectionManager : NetworkBehaviour
     }
 
 
-    void OnClientButtonClicked()
+    public void OnClientButtonClicked()
     {
         var gm = GameObject.Find("GameManager");
         gm.GetComponent<GameManager>().RepositionPlayer(false);
@@ -75,7 +75,7 @@ public class ConnectionManager : NetworkBehaviour
         NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
     }
 
-    void OnServerButtonClicked()
+    public void OnServerButtonClicked()
     {
         var gm = GameObject.Find("GameManager");
         gm.GetComponent<GameManager>().RepositionPlayer(true);
