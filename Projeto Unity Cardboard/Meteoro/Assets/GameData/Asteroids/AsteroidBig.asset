@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6854e94bf102b9940be849929ed7b8cb, type: 3}
+  m_Name: AsteroidBig
+  m_EditorClassIdentifier: Assembly-CSharp::Asteroid
+  maxHealth: 7
+  damage: 2
+  money: 2
+  model: {fileID: 4300000, guid: f101d47fcb49a7c46ba553053a42ba56, type: 3}
+  sizeMult: 2
+  speedMult: 0.75
