@@ -1202,7 +1202,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8752959954637373479, guid: a7029469902f3370db6a886e905dde38, type: 3}
       propertyPath: m_Name
-      value: Location (2)
+      value: Location_3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12318,7 +12318,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   Text: {fileID: 594201905}
-  gameTime: 0
 --- !u!23 &625590646
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12628,7 +12627,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8752959954637373479, guid: a7029469902f3370db6a886e905dde38, type: 3}
       propertyPath: m_Name
-      value: Location (1)
+      value: Location_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12675,7 +12674,6 @@ MonoBehaviour:
   spawnVolumeLengthSides: 20
   targetAreaLengthX: 14
   targetAreaLengthY: 3
-  gameTime: 0
   spawnedAsteroids: []
   spawnTimeCooldown: 0
 --- !u!4 &778491673
@@ -12996,6 +12994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18fc179c18295f747a8f6d33f848f72b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gameTime: 0
   mainCamera: {fileID: 277637220}
   startingWeaponIndex: 0
   weapons:
@@ -13658,7 +13657,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8752959954637373479, guid: a7029469902f3370db6a886e905dde38, type: 3}
       propertyPath: m_Name
-      value: Location (3)
+      value: Location_4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17126,7 +17125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8752959954637373479, guid: a7029469902f3370db6a886e905dde38, type: 3}
       propertyPath: m_Name
-      value: Location
+      value: Location_2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
