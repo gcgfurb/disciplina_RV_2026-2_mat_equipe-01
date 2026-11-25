@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class SpawnLocationManager : MonoBehaviour
@@ -40,5 +39,14 @@ public class SpawnLocationManager : MonoBehaviour
                 break;
             }
         }
+    }
+
+    public List<GameObject> GetSpawnLocations()
+    {
+        return spawnLocations;
+    }
+    public void SetSpawnLocations(List<GameObject> spawnLocations)
+    {
+        this.spawnLocations = spawnLocations;
     }
 }

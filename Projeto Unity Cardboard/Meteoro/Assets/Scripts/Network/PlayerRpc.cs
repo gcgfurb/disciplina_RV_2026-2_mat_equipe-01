@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -25,6 +26,8 @@ public class PlayerRpc : NetworkBehaviour
             foreach (var r in GetComponentsInChildren<Renderer>())
                 r.enabled = false;
         }
+        if (IsServer)
+            SendSpawnLocationsRpc();
         RepositionCloneRpc();
     }
 
@@ -44,6 +47,19 @@ public class PlayerRpc : NetworkBehaviour
         {
             headPivot.localRotation = Quaternion.Euler(xCamAngle.Value, yCamAngle.Value, 0f);
         }
+    }
+
+    [Rpc(SendTo.Server)]
+    void SendSpawnLocationsRpc()
+    {
+        var sl = SpawnLocationManager.instance.GetSpawnLocations();
+        UpdateSpawnLocationsRpc(sl);
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void UpdateSpawnLocationsRpc(List<GameObject> spawnLocations)
+    {
+        SpawnLocationManager.instance.SetSpawnLocations(spawnLocations);
     }
 
     [Rpc(SendTo.Everyone)]
