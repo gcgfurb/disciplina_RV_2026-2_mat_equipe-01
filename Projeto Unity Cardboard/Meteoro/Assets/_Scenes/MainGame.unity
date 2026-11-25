@@ -13527,8 +13527,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 60366245}
   - {fileID: 776184988}
+  - {fileID: 60366245}
   - {fileID: 318832105}
   - {fileID: 1072542732}
   m_Father: {fileID: 0}
@@ -13545,9 +13545,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c22e1337f579fa1948c0e996ff728f81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnLocationManager
-  SpawnLocations:
-  - {fileID: 60366244}
+  spawnLocations:
   - {fileID: 1886977542}
+  - {fileID: 60366244}
   - {fileID: 1804916455}
   - {fileID: 2131584869}
 --- !u!1 &1048443232

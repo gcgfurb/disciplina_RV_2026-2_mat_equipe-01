@@ -25,7 +25,7 @@ public class PlayerRpc : NetworkBehaviour
             foreach (var r in GetComponentsInChildren<Renderer>())
                 r.enabled = false;
         }
-        RepositionCloneRpc(IsHost);
+        RepositionCloneRpc();
     }
 
     private void LateUpdate()
@@ -47,9 +47,9 @@ public class PlayerRpc : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    void RepositionCloneRpc(bool isHost)
+    void RepositionCloneRpc()
     {
         var gm = GameObject.Find("GameManager");
-        gm.GetComponent<GameManager>().RepositionClone(isHost);
+        gm.GetComponent<GameManager>().RepositionClone();
     }
 }
