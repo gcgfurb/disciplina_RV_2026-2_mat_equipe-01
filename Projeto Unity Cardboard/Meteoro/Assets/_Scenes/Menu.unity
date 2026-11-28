@@ -119,6 +119,52 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &18781269
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 18781271}
+  - component: {fileID: 18781270}
+  m_Layer: 0
+  m_Name: FPSLimit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &18781270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18781269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac37f3352f88da34fa72e736f2815156, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetFrameRateLimit
+  FPSLimit: 120
+  FPSLimitEditor: 60
+--- !u!4 &18781271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18781269}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &22362039
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,7 +304,8 @@ GameObject:
   - component: {fileID: 143467601}
   - component: {fileID: 143467600}
   - component: {fileID: 143467599}
-  m_Layer: 5
+  - component: {fileID: 143467603}
+  m_Layer: 3
   m_Name: ConfigButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,8 +344,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -398,6 +443,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 143467597}
   m_CullTransparentMesh: 1
+--- !u!65 &143467603
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143467597}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &218078662
 GameObject:
   m_ObjectHideFlags: 0
@@ -858,6 +924,8 @@ RectTransform:
   m_Children:
   - {fileID: 502818294}
   - {fileID: 1972080667}
+  - {fileID: 840931907}
+  - {fileID: 747855977}
   m_Father: {fileID: 932573158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -877,8 +945,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -961,7 +1027,8 @@ GameObject:
   - component: {fileID: 336711367}
   - component: {fileID: 336711366}
   - component: {fileID: 336711365}
-  m_Layer: 5
+  - component: {fileID: 336711369}
+  m_Layer: 3
   m_Name: SobreButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1000,8 +1067,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -1101,6 +1166,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 336711363}
   m_CullTransparentMesh: 1
+--- !u!65 &336711369
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336711363}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &347090941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1114,7 +1200,8 @@ GameObject:
   - component: {fileID: 347090945}
   - component: {fileID: 347090944}
   - component: {fileID: 347090947}
-  m_Layer: 5
+  - component: {fileID: 347090948}
+  m_Layer: 3
   m_Name: BackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1247,13 +1334,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
   controllerPanel: {fileID: 1069249391}
   multiplayerPanel: {fileID: 322453700}
+--- !u!65 &347090948
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 347090941}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &349622320
 GameObject:
   m_ObjectHideFlags: 0
@@ -1308,8 +1414,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -1462,7 +1566,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1307138378}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.4
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2233,7 +2337,8 @@ GameObject:
   - component: {fileID: 487001240}
   - component: {fileID: 487001239}
   - component: {fileID: 487001238}
-  m_Layer: 5
+  - component: {fileID: 487001242}
+  m_Layer: 3
   m_Name: BackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2272,8 +2377,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 0}
   configPanel: {fileID: 0}
   sobrePanel: {fileID: 0}
@@ -2373,6 +2476,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 487001236}
   m_CullTransparentMesh: 1
+--- !u!65 &487001242
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 487001236}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &502818293
 GameObject:
   m_ObjectHideFlags: 0
@@ -2660,7 +2784,8 @@ GameObject:
   - component: {fileID: 611163817}
   - component: {fileID: 611163816}
   - component: {fileID: 611163815}
-  m_Layer: 5
+  - component: {fileID: 611163819}
+  m_Layer: 3
   m_Name: BackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2699,8 +2824,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -2800,6 +2923,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611163813}
   m_CullTransparentMesh: 1
+--- !u!65 &611163819
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 611163813}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &613229164
 GameObject:
   m_ObjectHideFlags: 0
@@ -2920,8 +3064,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -2940,7 +3082,8 @@ GameObject:
   - component: {fileID: 747855980}
   - component: {fileID: 747855979}
   - component: {fileID: 747855978}
-  m_Layer: 5
+  - component: {fileID: 747855982}
+  m_Layer: 3
   m_Name: BackButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2960,11 +3103,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 434237153}
-  m_Father: {fileID: 1972080667}
+  m_Father: {fileID: 322453701}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 225, y: -285}
+  m_AnchoredPosition: {x: 225, y: -385}
   m_SizeDelta: {x: 250, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &747855978
@@ -2979,8 +3122,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -3080,6 +3221,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 747855976}
   m_CullTransparentMesh: 1
+--- !u!65 &747855982
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747855976}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &754547379
 GameObject:
   m_ObjectHideFlags: 0
@@ -3889,7 +4051,8 @@ GameObject:
   - component: {fileID: 840931910}
   - component: {fileID: 840931909}
   - component: {fileID: 840931908}
-  m_Layer: 5
+  - component: {fileID: 840931912}
+  m_Layer: 3
   m_Name: NewRoomButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3909,11 +4072,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 450155705}
-  m_Father: {fileID: 1972080667}
+  m_Father: {fileID: 322453701}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -225, y: -285}
+  m_AnchoredPosition: {x: -225, y: -385}
   m_SizeDelta: {x: 250, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &840931908
@@ -3928,8 +4091,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 0}
   configPanel: {fileID: 0}
   sobrePanel: {fileID: 0}
@@ -4029,6 +4190,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 840931906}
   m_CullTransparentMesh: 1
+--- !u!65 &840931912
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840931906}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &872241670
 GameObject:
   m_ObjectHideFlags: 0
@@ -4200,7 +4382,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000043476677, y: 0.000992299}
+  m_AnchoredPosition: {x: -0.000043476677, y: 0.000001596319}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &914343847
@@ -4216,7 +4398,8 @@ GameObject:
   - component: {fileID: 914343851}
   - component: {fileID: 914343850}
   - component: {fileID: 914343849}
-  m_Layer: 5
+  - component: {fileID: 914343853}
+  m_Layer: 3
   m_Name: PlayButtonSingle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4255,13 +4438,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
-  menuPanel: {fileID: 0}
-  configPanel: {fileID: 0}
-  sobrePanel: {fileID: 0}
-  controllerPanel: {fileID: 0}
-  multiplayerPanel: {fileID: 0}
+  menuPanel: {fileID: 613229164}
+  configPanel: {fileID: 1633588780}
+  sobrePanel: {fileID: 349622320}
+  controllerPanel: {fileID: 1069249391}
+  multiplayerPanel: {fileID: 322453700}
 --- !u!114 &914343850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4356,6 +4537,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 914343847}
   m_CullTransparentMesh: 1
+--- !u!65 &914343853
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914343847}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &920975581
 GameObject:
   m_ObjectHideFlags: 0
@@ -4566,8 +4768,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -4585,8 +4785,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 0}
   configPanel: {fileID: 0}
   sobrePanel: {fileID: 0}
@@ -4959,8 +5157,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -5677,7 +5873,8 @@ GameObject:
   - component: {fileID: 1266993422}
   - component: {fileID: 1266993421}
   - component: {fileID: 1266993420}
-  m_Layer: 5
+  - component: {fileID: 1266993424}
+  m_Layer: 3
   m_Name: PlayButtonMulti
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5716,13 +5913,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
-  menuPanel: {fileID: 0}
-  configPanel: {fileID: 0}
-  sobrePanel: {fileID: 0}
-  controllerPanel: {fileID: 0}
-  multiplayerPanel: {fileID: 0}
+  menuPanel: {fileID: 613229164}
+  configPanel: {fileID: 1633588780}
+  sobrePanel: {fileID: 349622320}
+  controllerPanel: {fileID: 1069249391}
+  multiplayerPanel: {fileID: 322453700}
 --- !u!114 &1266993421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5817,6 +6012,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1266993418}
   m_CullTransparentMesh: 1
+--- !u!65 &1266993424
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266993418}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 250, y: 100, z: 20}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1304022488
 GameObject:
   m_ObjectHideFlags: 0
@@ -5987,7 +6203,7 @@ RectTransform:
   m_Father: {fileID: 2011906149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 0.4}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6622,8 +6838,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 613229164}
   configPanel: {fileID: 1633588780}
   sobrePanel: {fileID: 349622320}
@@ -6745,8 +6959,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 0}
   configPanel: {fileID: 0}
   sobrePanel: {fileID: 0}
@@ -7182,8 +7394,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  raycaster: {fileID: 0}
-  vrCamera: {fileID: 0}
   menuPanel: {fileID: 0}
   configPanel: {fileID: 0}
   sobrePanel: {fileID: 0}
@@ -12424,8 +12634,6 @@ RectTransform:
   m_Children:
   - {fileID: 1304022489}
   - {fileID: 311910031}
-  - {fileID: 747855977}
-  - {fileID: 840931907}
   m_Father: {fileID: 322453701}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -12627,3 +12835,4 @@ SceneRoots:
   - {fileID: 932573158}
   - {fileID: 1623971864}
   - {fileID: 1859174865}
+  - {fileID: 18781271}
