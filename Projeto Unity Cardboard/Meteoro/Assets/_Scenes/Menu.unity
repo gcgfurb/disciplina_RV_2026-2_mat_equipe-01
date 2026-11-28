@@ -4091,11 +4091,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da709eaf54dd7154b9160663e617d27e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceScript
-  menuPanel: {fileID: 0}
-  configPanel: {fileID: 0}
-  sobrePanel: {fileID: 0}
-  controllerPanel: {fileID: 0}
-  multiplayerPanel: {fileID: 0}
+  menuPanel: {fileID: 613229164}
+  configPanel: {fileID: 1633588780}
+  sobrePanel: {fileID: 349622320}
+  controllerPanel: {fileID: 1069249391}
+  multiplayerPanel: {fileID: 322453700}
 --- !u!114 &840931909
 MonoBehaviour:
   m_ObjectHideFlags: 0
