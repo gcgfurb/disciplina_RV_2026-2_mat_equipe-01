@@ -79,8 +79,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
   ShowTopMostFoldoutHeaderGroup: 1
   asteroid: {fileID: 0}
+  model: {fileID: 7126749858750886161}
+  col: {fileID: 2007674683616483109}
   health: 1
   velocity: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   destroyed: 0
 --- !u!135 &2007674683616483109
 SphereCollider:
@@ -203,7 +206,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 100000, guid: 395cce1cea808a54c8df538cf4ff0a21, type: 3}
       propertyPath: m_Name
-      value: rock1_LOD0
+      value: rock1
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 395cce1cea808a54c8df538cf4ff0a21, type: 3}
       propertyPath: m_LocalScale.x
@@ -257,6 +260,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3300000, guid: 395cce1cea808a54c8df538cf4ff0a21, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: f101d47fcb49a7c46ba553053a42ba56, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -265,5 +272,10 @@ PrefabInstance:
 --- !u!4 &7126749858750083377 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 395cce1cea808a54c8df538cf4ff0a21, type: 3}
+  m_PrefabInstance: {fileID: 7126749858749950897}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &7126749858750886161 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 3300000, guid: 395cce1cea808a54c8df538cf4ff0a21, type: 3}
   m_PrefabInstance: {fileID: 7126749858749950897}
   m_PrefabAsset: {fileID: 0}

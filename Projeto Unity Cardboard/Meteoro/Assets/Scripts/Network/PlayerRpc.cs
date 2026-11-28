@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -25,7 +26,10 @@ public class PlayerRpc : NetworkBehaviour
             foreach (var r in GetComponentsInChildren<Renderer>())
                 r.enabled = false;
         }
-        RepositionCloneRpc(IsHost);
+        if (IsServer)
+            SendSpawnLocationsRpc();
+        if (!IsHost && SpawnLocationManager.instance.GetPlayerCount() > 1)
+            RepositionCloneRpc();
     }
 
     private void LateUpdate()
@@ -46,10 +50,23 @@ public class PlayerRpc : NetworkBehaviour
         }
     }
 
+    [Rpc(SendTo.Server)]
+    void SendSpawnLocationsRpc()
+    {
+        var sl = SpawnLocationManager.instance.GetSpawnLocationsAsBoolArr();
+        UpdateSpawnLocationsRpc(sl);
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void UpdateSpawnLocationsRpc(bool[] spawnLocations)
+    {
+        SpawnLocationManager.instance.SetSpawnLocations(spawnLocations);
+    }
+
     [Rpc(SendTo.Everyone)]
-    void RepositionCloneRpc(bool isHost)
+    void RepositionCloneRpc()
     {
         var gm = GameObject.Find("GameManager");
-        gm.GetComponent<GameManager>().RepositionClone(isHost);
+        gm.GetComponent<GameManager>().RepositionClone();
     }
 }

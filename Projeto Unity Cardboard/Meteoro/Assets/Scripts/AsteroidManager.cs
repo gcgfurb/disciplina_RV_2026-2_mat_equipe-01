@@ -36,7 +36,7 @@ public class AsteroidManager : MonoBehaviour
         spawnTimeCooldown -= Time.deltaTime;
         if (spawnTimeCooldown <= 0.0f)
         {
-            spawnTimeCooldown = spawnTime;
+            spawnTimeCooldown = spawnTime * Mathf.Exp(-0.01f * (GameManager.instance.gameTime / 5.0f));
 
             Vector3 asteroidPosition =
                 new Vector3(Random.value * spawnVolumeLengthSides, Random.value * spawnVolumeLengthSides, Random.value * spawnVolumeLengthSides) -
@@ -55,7 +55,10 @@ public class AsteroidManager : MonoBehaviour
             Vector3 targetDirection = (targetPoint - asteroidPosition).normalized;
 
             AsteroidObject spawnedAsteroidObject = spawnedGameObject.GetComponent<AsteroidObject>();
-            spawnedAsteroidObject.Setup(0, targetDirection * asteroidSpeedMultiplier);
+
+            int randomAsteroidType = Random.Range(0, GameManager.instance.asteroids.Length);
+
+            spawnedAsteroidObject.Setup(randomAsteroidType, targetDirection * asteroidSpeedMultiplier);
 
             spawnedAsteroids.Add(spawnedAsteroidObject);
         }

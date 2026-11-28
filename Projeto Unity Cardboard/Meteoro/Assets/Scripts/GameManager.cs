@@ -5,6 +5,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
+    public float gameTime = 0.0f;
+
     [Header("References")]
     public Camera mainCamera;
 
@@ -25,31 +27,20 @@ public class GameManager : MonoBehaviour
         return (1 << gameObject.layer & CustomCardboardReticlePointer.instance.InteractableLayer) != 0;
     }
 
-    public void RepositionPlayer(bool isHost)
+    public void RepositionPlayer()
     {
         var player = GameObject.Find("Player");
         var shipWeapon = GameObject.Find("ShipWeapon");
-        if(isHost)
-        {
-            player.transform.position = new Vector3(player.transform.position.x + 4, player.transform.position.y, player.transform.position.z);
-            shipWeapon.transform.position = new Vector3(shipWeapon.transform.position.x + 4, shipWeapon.transform.position.y, shipWeapon.transform.position.z);
-        }
-        else
-        {
-            player.transform.position = new Vector3(player.transform.position.x - 4, player.transform.position.y, player.transform.position.z);
-            shipWeapon.transform.position = new Vector3(shipWeapon.transform.position.x - 4, shipWeapon.transform.position.y, shipWeapon.transform.position.z);
-        }
+        SpawnLocationManager.instance.RealocatePlayer(player.transform, shipWeapon.transform, false);
     }
-    public void RepositionClone(bool isHost)
+    public void RepositionClone()
     {
         var clone = GameObject.FindGameObjectsWithTag("Clone").Last();
-        if(isHost)
-        {
-            clone.transform.position = new Vector3(clone.transform.position.x + 4, 1f, clone.transform.position.z);
-        }
-        else
-        {
-            clone.transform.position = new Vector3(clone.gameObject.transform.position.x - 2, 1f, clone.gameObject.transform.position.z);
-        }
+        SpawnLocationManager.instance.RealocatePlayer(clone.transform, null, true);
+    }
+
+    private void Update()
+    {
+        gameTime += Time.deltaTime;
     }
 }

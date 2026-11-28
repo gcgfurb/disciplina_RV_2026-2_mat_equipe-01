@@ -4,8 +4,12 @@ using Unity.Netcode;
 public class AsteroidObject : NetworkBehaviour
 {
     public Asteroid asteroid;
+    public MeshFilter model;
+    public SphereCollider col;
+
     public float health = 1.0f;
     public Vector3 velocity;
+    public Vector3 rotation;
 
     public bool destroyed = false;
 
@@ -23,6 +27,9 @@ public class AsteroidObject : NetworkBehaviour
     private void ApplyType(int index)
     {
         asteroid = GameManager.instance.asteroids[index];
+        model.mesh = asteroid.model;
+        transform.localScale = Vector3.one * asteroid.sizeMult;
+        col.radius = 0.5f * asteroid.colliderSizeMult;
     }
 
     // Assume que é o servidor que está spawnando ele
@@ -32,7 +39,8 @@ public class AsteroidObject : NetworkBehaviour
         ApplyType(typeIndex);
 
         health = asteroid.maxHealth;
-        velocity = direction;
+        velocity = direction * asteroid.speedMult;
+        rotation = (new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), Random.Range(-1f, 1f)) * 200f) / asteroid.sizeMult;
     }
 
     private void Update()
@@ -52,6 +60,8 @@ public class AsteroidObject : NetworkBehaviour
         if (health > asteroid.maxHealth) health = asteroid.maxHealth;
 
         transform.position += velocity * Time.deltaTime;
+
+        transform.localRotation *= Quaternion.Euler(rotation * Time.deltaTime);
     }
 
     public void Damage(float damage)

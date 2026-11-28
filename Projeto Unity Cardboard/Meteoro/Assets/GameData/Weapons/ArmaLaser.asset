@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: ArmaLaser
   m_EditorClassIdentifier: Assembly-CSharp::RaycastWeapon
   weaponName: Arma Laser
-  damage: 1
+  damage: 2
   cooldown: 0.5
   spread: 0
   cost: 10
   range: 1000
   color: {r: 1, g: 0, b: 0.90270615, a: 1}
   tracerTime: 0.12
-  raycastWeaponType: 0
