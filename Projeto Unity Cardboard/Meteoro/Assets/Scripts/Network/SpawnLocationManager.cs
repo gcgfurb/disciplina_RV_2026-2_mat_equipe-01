@@ -15,7 +15,7 @@ public class SpawnLocationManager : MonoBehaviour
     {
         foreach (var location in spawnLocations)
         {
-            if (!location.GetComponent<SpawnLocation>().taken)
+            if (!location.GetComponent<SpawnLocation>().isTaken)
             {
                 float yOffset;
                 if (isClone)
@@ -35,7 +35,7 @@ public class SpawnLocationManager : MonoBehaviour
                         weapon.transform.position.z
                         );
                 }
-                location.GetComponent<SpawnLocation>().taken = true;
+                location.GetComponent<SpawnLocation>().isTaken = true;
                 break;
             }
         }
@@ -45,8 +45,36 @@ public class SpawnLocationManager : MonoBehaviour
     {
         return spawnLocations;
     }
+
+    public int GetPlayerCount()
+    {
+        int playerCount = 0;
+        foreach (var sL in spawnLocations)
+        {
+            if (sL.GetComponent<SpawnLocation>().isTaken)
+                playerCount++;
+        }
+        return playerCount;
+    }
+
+    public bool[] GetSpawnLocationsAsBoolArr()
+    {
+        bool[] arr = new bool[spawnLocations.Count-1];
+        for (int i = 0; i < arr.Length; i++)
+        {
+            arr[i] = spawnLocations[i].GetComponent<SpawnLocation>().isTaken;
+        }
+        return arr;
+    }
     public void SetSpawnLocations(List<GameObject> spawnLocations)
     {
         this.spawnLocations = spawnLocations;
+    }
+    public void SetSpawnLocations(bool[] spawnLocations)
+    {
+        for (int i = 0; i < spawnLocations.Length; i++)
+        {
+            this.spawnLocations[i].GetComponent<SpawnLocation>().isTaken = spawnLocations[i];
+        }
     }
 }

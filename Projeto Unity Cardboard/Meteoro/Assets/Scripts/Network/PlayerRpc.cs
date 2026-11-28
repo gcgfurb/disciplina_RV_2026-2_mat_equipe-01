@@ -28,7 +28,8 @@ public class PlayerRpc : NetworkBehaviour
         }
         if (IsServer)
             SendSpawnLocationsRpc();
-        RepositionCloneRpc();
+        if (!IsHost && SpawnLocationManager.instance.GetPlayerCount() > 1)
+            RepositionCloneRpc();
     }
 
     private void LateUpdate()
@@ -52,12 +53,12 @@ public class PlayerRpc : NetworkBehaviour
     [Rpc(SendTo.Server)]
     void SendSpawnLocationsRpc()
     {
-        var sl = SpawnLocationManager.instance.GetSpawnLocations();
+        var sl = SpawnLocationManager.instance.GetSpawnLocationsAsBoolArr();
         UpdateSpawnLocationsRpc(sl);
     }
 
     [Rpc(SendTo.NotServer)]
-    void UpdateSpawnLocationsRpc(List<GameObject> spawnLocations)
+    void UpdateSpawnLocationsRpc(bool[] spawnLocations)
     {
         SpawnLocationManager.instance.SetSpawnLocations(spawnLocations);
     }
