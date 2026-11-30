@@ -15,7 +15,8 @@ public class SpawnLocationManager : NetworkBehaviour
     {
         if(!NetworkObject.IsSpawned)
             NetworkObject.Spawn();
-        foreach (Transform location in gameObject.transform)
+        var locations = GameObject.FindGameObjectsWithTag("SpawnLocation");
+        foreach (GameObject location in locations)
         {
             if (!location.GetComponent<SpawnLocation>().isTaken.Value)
             {
@@ -23,7 +24,6 @@ public class SpawnLocationManager : NetworkBehaviour
                 if (!location.GetComponent<SpawnLocation>().NetworkObject.IsSpawned)
                 {
                     location.GetComponent<SpawnLocation>().NetworkObject.Spawn();
-                    location.GetComponent<SpawnLocation>().NetworkObject.TrySetParent(NetworkObject);
                 }
                 location.GetComponent<SpawnLocation>().clientId.Value = clientId;
                 location.GetComponent<SpawnLocation>().isTaken.Value = true;
