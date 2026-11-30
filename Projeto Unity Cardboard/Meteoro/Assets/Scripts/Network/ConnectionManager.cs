@@ -62,18 +62,12 @@ public class ConnectionManager : NetworkBehaviour
     public void OnHostButtonClicked()
     {
         NetworkManager.Singleton.StartHost();
-        var player = GameObject.FindGameObjectWithTag("Player");
-        var weapon = GameObject.Find("ShipWeapon");
-        SpawnLocationManager.instance.RealocatePlayer(player.transform, weapon.transform, OwnerClientId, false, false);
     }
 
 
     public void OnClientButtonClicked()
     {
         NetworkManager.Singleton.StartClient();
-        var player = GameObject.FindGameObjectWithTag("Player");
-        var weapon = GameObject.Find("ShipWeapon");
-        SpawnLocationManager.instance.RealocatePlayer(player.transform, weapon.transform, OwnerClientId, false, true);
     }
 
     /* public void OnServerButtonClicked()
