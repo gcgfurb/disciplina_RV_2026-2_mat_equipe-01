@@ -1,80 +1,62 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class SpawnLocationManager : MonoBehaviour
 {
     public static SpawnLocationManager instance;
-    [SerializeField]
-    private List<GameObject> spawnLocations;
-
-    private void Awake() {
+    private readonly float cloneYOffset = 0.6f;
+    private readonly float playerYOffset = 1.6f;
+    private void Awake()
+    {
         instance = this;
     }
 
-    public void RealocatePlayer(Transform player, Transform weapon, bool isClone)
+    public void RealocatePlayer(Transform player, Transform weapon, ulong clientId, bool isClone, bool isClient)
     {
-        foreach (var location in spawnLocations)
+        if(isClient)
         {
-            if (!location.GetComponent<SpawnLocation>().isTaken)
+            foreach (Transform location in gameObject.transform)
             {
-                float yOffset;
-                if (isClone)
-                    yOffset = 0.6f;
-                else
-                    yOffset = 1.6f;
-                player.transform.position = new Vector3(
-                    location.transform.position.x,
-                    location.transform.position.y + yOffset,
-                    location.transform.position.z
-                    );
-                if (weapon)
+                if (location.GetComponent<SpawnLocation>().isTaken.Value && location.GetComponent<SpawnLocation>().clientId.Value == clientId)
                 {
-                    weapon.transform.position = new Vector3(
-                        location.transform.position.x,
-                        weapon.transform.position.y,
-                        weapon.transform.position.z
-                        );
+                    MovePlayer(location.gameObject, player, weapon, isClone);
+                    break;
                 }
-                location.GetComponent<SpawnLocation>().isTaken = true;
-                break;
+            }
+        }
+        else
+        {
+            foreach (Transform location in gameObject.transform)
+            {
+                if (!location.GetComponent<SpawnLocation>().isTaken.Value)
+                {
+                    MovePlayer(location.gameObject, player, weapon, isClone);
+                    location.GetComponent<SpawnLocation>().clientId.Value = clientId;
+                    location.GetComponent<SpawnLocation>().isTaken.Value = true;
+                    break;
+                }
             }
         }
     }
 
-    public List<GameObject> GetSpawnLocations()
+    private void MovePlayer(GameObject location, Transform player, Transform weapon, bool isClone)
     {
-        return spawnLocations;
-    }
-
-    public int GetPlayerCount()
-    {
-        int playerCount = 0;
-        foreach (var sL in spawnLocations)
+        float yOffset;
+        if (isClone)
+            yOffset = cloneYOffset;
+        else
+            yOffset = playerYOffset;
+        player.transform.position = new Vector3(
+            location.transform.position.x,
+            location.transform.position.y + yOffset,
+            location.transform.position.z
+            );
+        if (weapon)
         {
-            if (sL.GetComponent<SpawnLocation>().isTaken)
-                playerCount++;
-        }
-        return playerCount;
-    }
-
-    public bool[] GetSpawnLocationsAsBoolArr()
-    {
-        bool[] arr = new bool[spawnLocations.Count-1];
-        for (int i = 0; i < arr.Length; i++)
-        {
-            arr[i] = spawnLocations[i].GetComponent<SpawnLocation>().isTaken;
-        }
-        return arr;
-    }
-    public void SetSpawnLocations(List<GameObject> spawnLocations)
-    {
-        this.spawnLocations = spawnLocations;
-    }
-    public void SetSpawnLocations(bool[] spawnLocations)
-    {
-        for (int i = 0; i < spawnLocations.Length; i++)
-        {
-            this.spawnLocations[i].GetComponent<SpawnLocation>().isTaken = spawnLocations[i];
+            weapon.transform.position = new Vector3(
+                location.transform.position.x,
+                weapon.transform.position.y,
+                weapon.transform.position.z
+                );
         }
     }
 }

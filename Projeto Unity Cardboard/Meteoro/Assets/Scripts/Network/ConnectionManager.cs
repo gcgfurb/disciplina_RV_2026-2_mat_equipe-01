@@ -61,35 +61,25 @@ public class ConnectionManager : NetworkBehaviour
 
     public void OnHostButtonClicked()
     {
-        var gm = GameObject.Find("GameManager");
-        gm.GetComponent<GameManager>().RepositionPlayer();
         NetworkManager.Singleton.StartHost();
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var weapon = GameObject.Find("ShipWeapon");
+        SpawnLocationManager.instance.RealocatePlayer(player.transform, weapon.transform, OwnerClientId, false, false);
     }
 
 
     public void OnClientButtonClicked()
     {
-        var gm = GameObject.Find("GameManager");
-        gm.GetComponent<GameManager>().RepositionPlayer();
         NetworkManager.Singleton.StartClient();
-        NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        var weapon = GameObject.Find("ShipWeapon");
+        SpawnLocationManager.instance.RealocatePlayer(player.transform, weapon.transform, OwnerClientId, false, true);
     }
 
-    public void OnServerButtonClicked()
+    /* public void OnServerButtonClicked()
     {
-        var gm = GameObject.Find("GameManager");
-        gm.GetComponent<GameManager>().RepositionPlayer();
         NetworkManager.Singleton.StartServer();
-        NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
-    }
-
-    private void OnClientConnected(ulong clientId)
-    {
-        if (clientId == NetworkManager.Singleton.LocalClientId)
-        {
-            // rpc call or smth
-        }
-    }
+    } */
 
     // Disclaimer: This is not the recommended way to create and stylize the UI elements, it is only utilized for the sake of simplicity.
     // The recommended way is to use UXML and USS. Please see this link for more information: https://docs.unity3d.com/Manual/UIE-USS.html
