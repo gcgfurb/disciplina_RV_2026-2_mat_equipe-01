@@ -12,4 +12,10 @@ public class SpawnLocation : NetworkBehaviour
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server
     );
+
+    public override void OnNetworkSpawn()
+    {
+        if(!NetworkObject.IsSpawned && IsHost)
+            NetworkObject.Spawn();
+    }
 }

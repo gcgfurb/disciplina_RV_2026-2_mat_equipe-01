@@ -5,8 +5,6 @@ public class PlayerRpc : NetworkBehaviour
 {
     [SerializeField] private Transform headPivot;
 
-    private bool movedOwner = false;
-
     private readonly NetworkVariable<float> xCamAngle = new NetworkVariable<float>(
         0f,
         NetworkVariableReadPermission.Everyone,
@@ -21,6 +19,10 @@ public class PlayerRpc : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        if(IsHost)
+        {
+            DefineCloneSpawnPositionRpc(OwnerClientId);
+        }
         if (IsOwner)
         {
             sourceCamera = Camera.main.transform;
@@ -28,13 +30,12 @@ public class PlayerRpc : NetworkBehaviour
             foreach (var r in GetComponentsInChildren<Renderer>())
                 r.enabled = false;
         }
-        DefineCloneSpawnPositionRpc(OwnerClientId);
     }
 
     [Rpc(SendTo.Server)]
     public void DefineCloneSpawnPositionRpc(ulong clientId)
     {
-        SpawnLocationManager.instance.RealocateClone(transform, null, clientId);
+        SpawnLocationManager.instance.DefineCloneSpawnPosition(transform, null, clientId);
         var coordinates = SpawnLocationManager.instance.GetPlayerSpawnLocation(clientId);
         if(coordinates != null)
             RealocatePlayerRpc(coordinates.Value.x, coordinates.Value.y, coordinates.Value.z);
@@ -43,11 +44,11 @@ public class PlayerRpc : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     public void RealocatePlayerRpc(float x, float y, float z)
     {
-        if(!movedOwner)
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (IsOwner)
         {
-            var player = GameObject.FindGameObjectWithTag("Player");
+            Debug.Log("Realocated Player! Client ID:"+OwnerClientId);
             SpawnLocationManager.instance.MovePlayer(x, y, z, player.transform, null, false);
-            movedOwner = true;
         }
     }
 

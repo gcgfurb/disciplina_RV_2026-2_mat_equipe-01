@@ -11,20 +11,20 @@ public class SpawnLocationManager : NetworkBehaviour
         instance = this;
     }
 
-    public void RealocateClone(Transform player, Transform weapon, ulong clientId)
+    public override void OnNetworkSpawn()
     {
-        if(!NetworkObject.IsSpawned)
+        if(!NetworkObject.IsSpawned && IsServer)
             NetworkObject.Spawn();
+    }
+
+    public void DefineCloneSpawnPosition(Transform player, Transform weapon, ulong clientId)
+    {
         var locations = GameObject.FindGameObjectsWithTag("SpawnLocation");
         foreach (GameObject location in locations)
         {
             if (!location.GetComponent<SpawnLocation>().isTaken.Value)
             {
                 MovePlayer(location.gameObject, player, weapon);
-                if (!location.GetComponent<SpawnLocation>().NetworkObject.IsSpawned)
-                {
-                    location.GetComponent<SpawnLocation>().NetworkObject.Spawn();
-                }
                 location.GetComponent<SpawnLocation>().clientId.Value = clientId;
                 location.GetComponent<SpawnLocation>().isTaken.Value = true;
                 break;
@@ -78,7 +78,8 @@ public class SpawnLocationManager : NetworkBehaviour
 
     public (float x, float y, float z)? GetPlayerSpawnLocation(ulong clientId)
     {
-        foreach (Transform location in gameObject.transform)
+        var locations = GameObject.FindGameObjectsWithTag("SpawnLocation");
+        foreach (var location in locations)
         {
             if (location.GetComponent<SpawnLocation>().isTaken.Value
             && location.GetComponent<SpawnLocation>().clientId.Value == clientId)
