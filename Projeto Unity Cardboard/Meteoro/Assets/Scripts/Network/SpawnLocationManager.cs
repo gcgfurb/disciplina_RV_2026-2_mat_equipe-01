@@ -58,7 +58,7 @@ public class SpawnLocationManager : NetworkBehaviour
         }
     }
 
-    public void MovePlayer(float x, float y, float z, Transform player, Transform weapon, bool isClone = true)
+    public void MovePlayer(float x, float y, float z, Transform player, Transform weapon, Transform hud, bool isClone = true)
     {
         float yOffset;
         if (isClone)
@@ -76,6 +76,14 @@ public class SpawnLocationManager : NetworkBehaviour
                 x,
                 weapon.transform.position.y,
                 weapon.transform.position.z
+                );
+        }
+        if (hud)
+        {
+            hud.transform.position = new Vector3(
+                x,
+                hud.transform.position.y,
+                hud.transform.position.z
                 );
         }
     }

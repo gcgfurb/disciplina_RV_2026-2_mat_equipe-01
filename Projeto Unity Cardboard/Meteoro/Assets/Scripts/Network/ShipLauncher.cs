@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class ShipLauncher : NetworkBehaviour
 {
-    // as armas chamam os métodos disso aqui para poderem atirar
-    // Netcode moment
+    // As armas chamam os métodos disso aqui para poderem atirar
     public static ShipLauncher instance;
 
     private void Awake()
@@ -60,7 +59,7 @@ public class ShipLauncher : NetworkBehaviour
     private void ShowRaycastTraceClientRpc(Vector3 endPoint, Color color, float tracerTime, ulong shooterClientId)
     {
         // Pra não renderizar duas vezes o tiro para o atirador, precisa checar o Id do cliente,
-        // Já que isso roda tanto no(s) cliente(s) quanto no host. Todo estourado.
+        // Já que isso roda tanto no(s) cliente(s) quanto no host.
         if (NetworkManager.Singleton.LocalClientId == shooterClientId) return;
 
         PlayerStats.instance.shipWeapon.ShootTrace(endPoint, color, tracerTime);

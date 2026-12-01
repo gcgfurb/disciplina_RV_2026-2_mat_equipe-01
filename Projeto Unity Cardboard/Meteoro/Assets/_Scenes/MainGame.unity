@@ -16740,8 +16740,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1818628968}
-  - component: {fileID: 1818628969}
   - component: {fileID: 1818628970}
+  - component: {fileID: 1818628969}
   - component: {fileID: 1818628971}
   m_Layer: 0
   m_Name: Ship
@@ -16782,10 +16782,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c80349edd2a4c6642a68701d839ca16c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipStats
+  ShowTopMostFoldoutHeaderGroup: 1
   asteroidTarget: {fileID: 44439859}
   healthText: {fileID: 684118420}
   maxHealth: 10
-  health: 10
   dead: 0
 --- !u!114 &1818628970
 MonoBehaviour:

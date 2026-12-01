@@ -1,33 +1,53 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class ShipStats : MonoBehaviour
+public class ShipStats : NetworkBehaviour
 {
     public static ShipStats instance;
-    
     public Transform asteroidTarget;
     public TextMesh healthText;
 
-    public float maxHealth = 10.0f;
-    public float health = 10.0f;
+    public readonly NetworkVariable<float> maxHealth = new NetworkVariable<float>(
+        10.0f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
-    public bool dead = false;
+    public readonly NetworkVariable<float> health = new NetworkVariable<float>(
+        10.0f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public readonly NetworkVariable<bool> dead = new NetworkVariable<bool>(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
     private void Awake()
     {
         instance = this;
-        health = maxHealth;
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        if(IsServer)
+            health.Value = maxHealth.Value;
     }
 
     public void Damage(float damage)
     {
-        health -= damage;
+        health.Value -= damage;
     }
 
     private void Update()
     {
-        if (health <= 0.0f) dead = true;
+        if (IsServer)
+            if (health.Value <= 0.0f)
+                dead.Value = true;
 
-        if (!dead) healthText.text = "Health: " + Mathf.CeilToInt(health).ToString();
+        if (!dead.Value) healthText.text = "Health: " + Mathf.CeilToInt(health.Value).ToString();
         else healthText.text = "Dead";
     }
 }

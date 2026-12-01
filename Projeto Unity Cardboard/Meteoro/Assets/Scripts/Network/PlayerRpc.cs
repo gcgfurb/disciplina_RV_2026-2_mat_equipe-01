@@ -48,8 +48,9 @@ public class PlayerRpc : NetworkBehaviour
         {
             var player = GameObject.FindGameObjectWithTag("Player");
             var weapon = GameObject.Find("ShipWeapon");
+            var hud = GameObject.Find("ControlStation");
             Debug.Log("Realocated Player! Client ID:"+OwnerClientId);
-            SpawnLocationManager.instance.MovePlayer(x, y, z, player.transform, weapon.transform, false);
+            SpawnLocationManager.instance.MovePlayer(x, y, z, player.transform, weapon.transform, hud.transform, false);
         }
     }
 
