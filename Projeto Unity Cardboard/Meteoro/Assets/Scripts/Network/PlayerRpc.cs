@@ -35,7 +35,7 @@ public class PlayerRpc : NetworkBehaviour
     [Rpc(SendTo.Server)]
     public void DefineCloneSpawnPositionRpc(ulong clientId)
     {
-        SpawnLocationManager.instance.DefineCloneSpawnPosition(transform, null, clientId);
+        SpawnLocationManager.instance.DefineCloneSpawnPosition(transform, clientId);
         var coordinates = SpawnLocationManager.instance.GetPlayerSpawnLocation(clientId);
         if(coordinates != null)
             RealocatePlayerRpc(coordinates.Value.x, coordinates.Value.y, coordinates.Value.z);
@@ -44,11 +44,12 @@ public class PlayerRpc : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     public void RealocatePlayerRpc(float x, float y, float z)
     {
-        var player = GameObject.FindGameObjectWithTag("Player");
         if (IsOwner)
         {
+            var player = GameObject.FindGameObjectWithTag("Player");
+            var weapon = GameObject.Find("ShipWeapon");
             Debug.Log("Realocated Player! Client ID:"+OwnerClientId);
-            SpawnLocationManager.instance.MovePlayer(x, y, z, player.transform, null, false);
+            SpawnLocationManager.instance.MovePlayer(x, y, z, player.transform, weapon.transform, false);
         }
     }
 

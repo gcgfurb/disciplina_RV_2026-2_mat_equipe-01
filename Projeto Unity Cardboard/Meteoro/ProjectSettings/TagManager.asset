@@ -8,6 +8,7 @@ TagManager:
   - Asteroid
   - Clone
   - SpawnLocation
+  - WeaponClone
   layers:
   - Default
   - TransparentFX

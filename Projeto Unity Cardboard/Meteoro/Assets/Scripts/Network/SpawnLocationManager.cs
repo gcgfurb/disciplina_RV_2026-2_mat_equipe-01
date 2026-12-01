@@ -6,6 +6,8 @@ public class SpawnLocationManager : NetworkBehaviour
     public static SpawnLocationManager instance;
     public readonly float cloneYOffset = 0.6f;
     public readonly float playerYOffset = 1.6f;
+    [SerializeField]
+    public GameObject shipWeaponClone;
     private void Awake()
     {
         instance = this;
@@ -17,14 +19,16 @@ public class SpawnLocationManager : NetworkBehaviour
             NetworkObject.Spawn();
     }
 
-    public void DefineCloneSpawnPosition(Transform player, Transform weapon, ulong clientId)
+    public void DefineCloneSpawnPosition(Transform player, ulong clientId)
     {
         var locations = GameObject.FindGameObjectsWithTag("SpawnLocation");
         foreach (GameObject location in locations)
         {
             if (!location.GetComponent<SpawnLocation>().isTaken.Value)
             {
-                MovePlayer(location.gameObject, player, weapon);
+                var weapon = Instantiate(shipWeaponClone);
+                //weapon.GetComponent<NetworkObject>().SpawnWithOwnership(clientId);
+                MovePlayer(location.gameObject, player, weapon.transform);
                 location.GetComponent<SpawnLocation>().clientId.Value = clientId;
                 location.GetComponent<SpawnLocation>().isTaken.Value = true;
                 break;

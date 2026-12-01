@@ -13547,6 +13547,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnLocationManager
   ShowTopMostFoldoutHeaderGroup: 1
+  shipWeaponClone: {fileID: 1793109420999290013, guid: fad1879be7a430846ba1ac8cd4489344, type: 3}
 --- !u!114 &1032120063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15651,7 +15652,7 @@ MonoBehaviour:
     PlayerPrefab: {fileID: 7179698542077961037, guid: f577958215843affe87150958d379d28, type: 3}
     Prefabs:
       NetworkPrefabsLists:
-      - {fileID: 11400000, guid: dc053ca058b30a31599538810e84a3fc, type: 2}
+      - {fileID: 11400000, guid: ea8e46780b5f82c4584f85d2a1cc11b7, type: 2}
     TickRate: 30
     ClientConnectionBufferTimeout: 10
     ConnectionApproval: 0
