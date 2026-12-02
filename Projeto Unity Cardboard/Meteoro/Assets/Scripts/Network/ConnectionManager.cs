@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using Unity.Netcode.Transports.SinglePlayer;
+using Unity.Netcode.Transports.UTP;
 
 public class ConnectionManager : NetworkManager
 {
@@ -15,6 +16,10 @@ public class ConnectionManager : NetworkManager
 
     public void StartHosting()
     {
+        var multiplayerTransport = GetComponent<UnityTransport>();
+        Singleton.NetworkConfig.NetworkTransport = multiplayerTransport;
+
+        OnServerStopped += OnServerStoppedConnection;
         NetworkManager.Singleton.StartHost();
     }
 
@@ -31,6 +36,12 @@ public class ConnectionManager : NetworkManager
         OnServerStopped += OnServerStoppedSinglePlayer;
         isSinglePlayer = true;
         NetworkManager.Singleton.StartHost();
+    }
+
+    private void OnServerStoppedConnection(bool obj)
+    {
+        OnServerStopped -= OnServerStoppedConnection;
+        NetworkConfig.NetworkTransport = m_DefaultTransport;
     }
 
     private void OnServerStoppedSinglePlayer(bool obj)

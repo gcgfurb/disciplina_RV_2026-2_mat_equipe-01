@@ -17,6 +17,7 @@ public class SpawnLocationManager : NetworkBehaviour
     {
         if(!NetworkObject.IsSpawned && IsServer)
             NetworkObject.Spawn();
+        instance = this;
     }
 
     public void DefineCloneSpawnPosition(Transform player, ulong clientId)
