@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 985
   m_ShowMode: 4
-  m_Title: Game
+  m_Title: Project
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 45
+  controlID: 46
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 46
+  controlID: 47
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 47
+  controlID: 48
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -236,7 +236,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ConsoleWindow
+  m_Name: ProjectBrowser
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -245,14 +245,14 @@ MonoBehaviour:
     y: 550
     width: 1466
     height: 379
-  m_MinSize: {x: 101, y: 126}
-  m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 17}
+  m_MinSize: {x: 231, y: 276}
+  m_MaxSize: {x: 10001, y: 10026}
+  m_ActualView: {fileID: 16}
   m_Panes:
   - {fileID: 16}
   - {fileID: 17}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -707,12 +707,6 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -6672
-      - m_Data: -6432
-      - m_Data: -5420
-      - m_Data: -4166
-      - m_Data: -3940
-      - m_Data: -2870
       - m_Data: -1344
       m_RenameOverlay:
         m_UserAcceptedRename: 0
@@ -1194,9 +1188,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 1.0851835, y: -1.5280713, z: 8.815372}
+    m_Target: {x: -3.4264011, y: -2.5735638, z: 6.602498}
     speed: 2
-    m_Value: {x: 1.9566139, y: -2.2768528, z: 7.259987}
+    m_Value: {x: -3.4264011, y: -2.5735638, z: 6.602498}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1242,9 +1236,9 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.15122923, y: 0.013109119, z: -0.0018583562, w: -0.9885066}
+    m_Target: {x: -0.24743876, y: -0.07569977, z: 0.01957777, w: -0.9658467}
     speed: 2
-    m_Value: {x: -0.1645512, y: -0.015030564, z: 0.0026539, w: -0.9863473}
+    m_Value: {x: -0.24743876, y: -0.07569977, z: 0.01957777, w: -0.9658467}
   m_Size:
     m_Target: 5.628034
     speed: 2
@@ -1304,7 +1298,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 641
+    y: 574
     width: 1465
     height: 353
   m_SerializedDataModeController:
@@ -1331,7 +1325,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Prefabs
+    - Assets/_Scenes
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1341,7 +1335,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 75
   m_LastFolders:
-  - Assets/Prefabs
+  - Assets/_Scenes
   m_LastFoldersGridSize: 75
   m_LastProjectPath: /mnt/hd1/github repos/disciplina_RV_2026-2_mat_equipe-01/Projeto
     Unity Cardboard/Meteoro
@@ -1351,9 +1345,9 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 60784
+    - m_Data: 60916
     m_LastClickedID:
-      m_Data: 60784
+      m_Data: 60916
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 60576
@@ -1422,7 +1416,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 1
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 60772
     m_RenameOverlay:
@@ -1476,7 +1470,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 574
+    y: 641
     width: 1465
     height: 353
   m_SerializedDataModeController:

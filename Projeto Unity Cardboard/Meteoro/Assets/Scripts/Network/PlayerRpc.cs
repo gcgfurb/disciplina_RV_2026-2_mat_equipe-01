@@ -1,4 +1,5 @@
 using Unity.Netcode;
+using Unity.Netcode.Transports.SinglePlayer;
 using UnityEngine;
 
 public class PlayerRpc : NetworkBehaviour
@@ -19,7 +20,7 @@ public class PlayerRpc : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if(IsHost)
+        if(IsHost && !ConnectionManager.instance.isSinglePlayer)
         {
             DefineCloneSpawnPositionRpc(OwnerClientId);
         }

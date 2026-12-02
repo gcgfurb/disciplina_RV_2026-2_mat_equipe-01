@@ -32,7 +32,7 @@ public class ShipStats : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if(IsServer)
+        if(IsServer || ConnectionManager.instance.isSinglePlayer)
             health.Value = maxHealth.Value;
     }
 
@@ -43,7 +43,7 @@ public class ShipStats : NetworkBehaviour
 
     private void Update()
     {
-        if (IsServer)
+        if (IsServer || ConnectionManager.instance.isSinglePlayer)
             if (health.Value <= 0.0f)
                 dead.Value = true;
 

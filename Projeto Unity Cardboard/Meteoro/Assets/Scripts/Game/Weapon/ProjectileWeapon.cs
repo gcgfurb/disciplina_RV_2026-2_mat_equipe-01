@@ -23,7 +23,11 @@ public class ProjectileWeapon : Weapon
 
         int weaponIndex = System.Array.IndexOf(GameManager.instance.weapons, (Weapon)this);
 
-        // A lógica inteira do tiro acontece no host/server
-        ShipLauncher.instance.FireProjectileServerRpc(weaponIndex, barrelPosition, direction, target.NetworkObject);
+        if(ConnectionManager.instance.isSinglePlayer)
+            // Se for singleplayer, a lógica inteira do tiro acontece local
+            ShipLauncher.instance.FireProjectileSingleplayer(weaponIndex, barrelPosition, direction, target.gameObject);
+        else
+            // Se for multiplayer, a lógica inteira do tiro acontece no host/server
+            ShipLauncher.instance.FireProjectileServerRpc(weaponIndex, barrelPosition, direction, target.NetworkObject);
     }
 }
