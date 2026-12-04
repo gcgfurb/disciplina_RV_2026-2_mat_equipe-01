@@ -6,25 +6,30 @@ public class SpawnLocationManager : NetworkBehaviour
     public static SpawnLocationManager instance;
     public readonly float cloneYOffset = 0.6f;
     public readonly float playerYOffset = 1.6f;
+    [SerializeField]
+    public GameObject shipWeaponClone;
     private void Awake()
     {
         instance = this;
     }
 
-    public void RealocateClone(Transform player, Transform weapon, ulong clientId)
+    public override void OnNetworkSpawn()
     {
-        if(!NetworkObject.IsSpawned)
+        if(!NetworkObject.IsSpawned && IsServer)
             NetworkObject.Spawn();
-        foreach (Transform location in gameObject.transform)
+        instance = this;
+    }
+
+    public void DefineCloneSpawnPosition(Transform player, ulong clientId)
+    {
+        var locations = GameObject.FindGameObjectsWithTag("SpawnLocation");
+        foreach (GameObject location in locations)
         {
             if (!location.GetComponent<SpawnLocation>().isTaken.Value)
             {
-                MovePlayer(location.gameObject, player, weapon);
-                if (!location.GetComponent<SpawnLocation>().NetworkObject.IsSpawned)
-                {
-                    location.GetComponent<SpawnLocation>().NetworkObject.Spawn();
-                    location.GetComponent<SpawnLocation>().NetworkObject.TrySetParent(NetworkObject);
-                }
+                var weapon = Instantiate(shipWeaponClone);
+                //weapon.GetComponent<NetworkObject>().SpawnWithOwnership(clientId);
+                MovePlayer(location.gameObject, player, weapon.transform);
                 location.GetComponent<SpawnLocation>().clientId.Value = clientId;
                 location.GetComponent<SpawnLocation>().isTaken.Value = true;
                 break;
@@ -54,7 +59,7 @@ public class SpawnLocationManager : NetworkBehaviour
         }
     }
 
-    public void MovePlayer(float x, float y, float z, Transform player, Transform weapon, bool isClone = true)
+    public void MovePlayer(float x, float y, float z, Transform player, Transform weapon, Transform hud, bool isClone = true)
     {
         float yOffset;
         if (isClone)
@@ -74,11 +79,20 @@ public class SpawnLocationManager : NetworkBehaviour
                 weapon.transform.position.z
                 );
         }
+        if (hud)
+        {
+            hud.transform.position = new Vector3(
+                x,
+                hud.transform.position.y,
+                hud.transform.position.z
+                );
+        }
     }
 
     public (float x, float y, float z)? GetPlayerSpawnLocation(ulong clientId)
     {
-        foreach (Transform location in gameObject.transform)
+        var locations = GameObject.FindGameObjectsWithTag("SpawnLocation");
+        foreach (var location in locations)
         {
             if (location.GetComponent<SpawnLocation>().isTaken.Value
             && location.GetComponent<SpawnLocation>().clientId.Value == clientId)

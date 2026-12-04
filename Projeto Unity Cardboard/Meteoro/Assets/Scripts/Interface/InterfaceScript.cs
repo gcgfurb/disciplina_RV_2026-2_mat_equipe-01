@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -36,8 +35,8 @@ public class InterfaceScript : MonoBehaviour
         OpenPanel(menuPanel);
     }
 
-    public void ChangeSceneByIndex(int index)
+    public void ChangeSceneByName(string name)
     {
-        SceneManager.LoadScene(index);
+        ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
     }
 }
