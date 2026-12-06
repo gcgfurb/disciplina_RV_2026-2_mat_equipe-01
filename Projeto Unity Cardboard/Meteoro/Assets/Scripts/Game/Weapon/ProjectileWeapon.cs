@@ -23,7 +23,7 @@ public class ProjectileWeapon : Weapon
 
         int weaponIndex = System.Array.IndexOf(GameManager.instance.weapons, (Weapon)this);
 
-        if(ConnectionManager.instance.isSinglePlayer)
+        if(ConnectionManager.Instance.isSinglePlayer)
             // Se for singleplayer, a lógica inteira do tiro acontece local
             ShipLauncher.instance.FireProjectileSingleplayer(weaponIndex, barrelPosition, direction, target.gameObject);
         else

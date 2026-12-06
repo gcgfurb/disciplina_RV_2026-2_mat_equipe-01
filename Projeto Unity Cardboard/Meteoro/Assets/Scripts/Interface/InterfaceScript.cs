@@ -9,6 +9,8 @@ public class InterfaceScript : MonoBehaviour
     public GameObject sobrePanel;
     public GameObject multiplayerPanel;
 
+    private bool clickedStart = false;
+
     void Start()
     {
         BackToMainMenu();
@@ -35,21 +37,27 @@ public class InterfaceScript : MonoBehaviour
 
     public void ChangeSceneByName(string name)
     {
-        ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
+        ConnectionManager.Instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
     }
 
     public void StartSinglePlayer()
     {
-        ConnectionManager.instance.StartSinglePlayer();
+        if (clickedStart) return;
+        ConnectionManager.Instance.StartSinglePlayer();
+        clickedStart = true;
     }
 
     public void StartServer()
     {
-        ConnectionManager.instance.InitializeServer();
+        if (clickedStart) return;
+        ConnectionManager.Instance.InitializeServer();
+        clickedStart = true;
     }
 
     public void StartClient()
     {
-        ConnectionManager.instance.ConnectAsClient();
+        if (clickedStart) return;
+        ConnectionManager.Instance.ConnectAsClient();
+        clickedStart = true;
     }
 }

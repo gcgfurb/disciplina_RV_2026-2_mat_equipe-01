@@ -6,12 +6,34 @@ public class ConnectionManager : NetworkManager
 {
     private NetworkTransport m_DefaultTransport;
     public bool isSinglePlayer = false;
-    public static ConnectionManager instance;
+    public static ConnectionManager Instance;
 
-    private void Start()
+    private void Awake()
     {
-        instance = this;
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
         m_DefaultTransport = NetworkConfig.NetworkTransport;
+
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnApplicationQuit()
+    {
+        ShutdownConnection();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            ShutdownConnection();
+            Instance = null;
+        }
     }
 
     public void StartHosting()
@@ -23,6 +45,14 @@ public class ConnectionManager : NetworkManager
 
         OnServerStopped += OnServerStoppedConnection;
         ConnectionManager.Singleton.StartHost();
+    }
+
+    public void ShutdownConnection()
+    {
+        if (IsListening)
+        {
+            Shutdown();
+        }
     }
 
     public void InitializeServer()

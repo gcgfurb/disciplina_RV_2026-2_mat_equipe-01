@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class ConfigController : MonoBehaviour
 {
+    public static ConfigController Instance;
+
     [Header("Volume")]
     public Image[] barrasVolume;
     private int volume = 3;
@@ -20,6 +22,7 @@ public class ConfigController : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         DontDestroyOnLoad(gameObject);
     }
 

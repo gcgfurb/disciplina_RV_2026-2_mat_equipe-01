@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     }
 
     private void Start() {
-        if (ConnectionManager.instance.IsServer && !ConnectionManager.instance.IsHost)
+        if (ConnectionManager.Instance.IsServer && !ConnectionManager.Instance.IsHost)
         {
             var weapon = GameObject.Find("ShipWeapon");
             var player = GameObject.Find("Player");

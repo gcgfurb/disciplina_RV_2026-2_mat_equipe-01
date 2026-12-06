@@ -18,7 +18,7 @@ public class PlayerRpc : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (IsServer && !ConnectionManager.instance.isSinglePlayer)
+        if (IsServer && !ConnectionManager.Instance.isSinglePlayer)
         {
             DefineCloneSpawnPositionRpc(OwnerClientId);
         }
@@ -62,7 +62,7 @@ public class PlayerRpc : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!ConnectionManager.instance.isSinglePlayer)
+        if (!ConnectionManager.Instance.isSinglePlayer)
         {
             if (IsOwner)
             {
