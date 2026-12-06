@@ -28,7 +28,8 @@ public class SpawnLocationManager : NetworkBehaviour
             if (!location.GetComponent<SpawnLocation>().isTaken.Value)
             {
                 var weapon = Instantiate(shipWeaponClone);
-                //weapon.GetComponent<NetworkObject>().SpawnWithOwnership(clientId);
+                if(IsServer)
+                    weapon.GetComponent<NetworkObject>().SpawnWithOwnership(clientId);
                 MovePlayer(location.gameObject, player, weapon.transform);
                 location.GetComponent<SpawnLocation>().clientId.Value = clientId;
                 location.GetComponent<SpawnLocation>().isTaken.Value = true;

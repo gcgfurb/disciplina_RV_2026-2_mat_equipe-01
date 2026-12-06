@@ -39,4 +39,19 @@ public class InterfaceScript : MonoBehaviour
     {
         ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
     }
+
+    public void StartSinglePlayer()
+    {
+        ConnectionManager.instance.StartSinglePlayer();
+    }
+
+    public void DiscoverServers()
+    {
+        ConnectionManager.instance.DiscoverServers();
+    }
+
+    public void StartHosting()
+    {
+        ConnectionManager.instance.StartHosting();
+    }
 }
