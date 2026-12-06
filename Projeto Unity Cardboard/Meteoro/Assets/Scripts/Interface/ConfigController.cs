@@ -1,7 +1,8 @@
 
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class ConfigController : MonoBehaviour
 {
@@ -17,10 +18,32 @@ public class ConfigController : MonoBehaviour
     public TMP_Text textoController;
     public ControllerType controllerType = ControllerType.Touch;
 
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Start();
+    }
+
     void Start()
     {
         AtualizarBarrasVolume();
         AtualizarTextoFPS();
+        if (controllerType == ControllerType.Touch) SetControllerTouch();
+        else if (controllerType == ControllerType.Timer) SetControllerTimer();
 
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = fpsAtual;
@@ -50,11 +73,14 @@ public class ConfigController : MonoBehaviour
 
     void AtualizarBarrasVolume()
     {
-        for (int i = 0; i < barrasVolume.Length; i++)
+        if (barrasVolume != null)
         {
-            barrasVolume[i].color = i < volume
-                ? Color.whiteSmoke
-                : Color.gray;
+            for (int i = 0; i < barrasVolume.Length; i++)
+            {
+                barrasVolume[i].color = i < volume
+                    ? Color.whiteSmoke
+                    : Color.gray;
+            }
         }
 
         AudioListener.volume = volume / 5f;
@@ -90,7 +116,10 @@ public class ConfigController : MonoBehaviour
 
     void AtualizarTextoFPS()
     {
-        textoFPS.text = fpsAtual + " FPS";
+        if (textoFPS != null)
+        {
+            textoFPS.text = fpsAtual + " FPS";
+        }
     }
 
     // =================================
@@ -113,10 +142,13 @@ public class ConfigController : MonoBehaviour
 
     void AtualizarControllerText()
     {
-        switch (controllerType)
+        if (textoController != null)
         {
-            case ControllerType.Timer: textoController.text = "Timer"; break;
-            case ControllerType.Touch: textoController.text = "Touch"; break;
+            switch (controllerType)
+            {
+                case ControllerType.Timer: textoController.text = "Timer"; break;
+                case ControllerType.Touch: textoController.text = "Touch"; break;
+            }
         }
     }
 }
