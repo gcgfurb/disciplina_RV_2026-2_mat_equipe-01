@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class InterfaceScript : MonoBehaviour
 {
@@ -34,7 +35,7 @@ public class InterfaceScript : MonoBehaviour
 
     public void ChangeSceneByName(string name)
     {
-        ConnectionManager.instance.ChangeSceneByNameRpc(name);
+        ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
     }
 
     public void StartSinglePlayer()

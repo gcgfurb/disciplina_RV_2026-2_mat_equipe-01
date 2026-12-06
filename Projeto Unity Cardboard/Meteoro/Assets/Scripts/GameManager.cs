@@ -20,6 +20,16 @@ public class GameManager : MonoBehaviour
         instance = this;
     }
 
+    private void Start() {
+        if (ConnectionManager.instance.IsServer && !ConnectionManager.instance.IsHost)
+        {
+            var weapon = GameObject.Find("ShipWeapon");
+            var player = GameObject.Find("Player");
+            Destroy(weapon);
+            Destroy(player);
+        }
+    }
+
     public static bool IsInteractable(GameObject gameObject)
     {
         if (gameObject == null) return false;
@@ -28,6 +38,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        gameTime += Time.deltaTime;
+        bool hasPlayers = ConnectionManager.Singleton.ConnectedClients.Count > 0;
+        if(hasPlayers)
+            gameTime += Time.deltaTime;
     }
 }

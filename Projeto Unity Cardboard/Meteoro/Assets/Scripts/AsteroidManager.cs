@@ -27,7 +27,8 @@ public class AsteroidManager : MonoBehaviour
     {
         // Só o server roda a lógica de spawnar asteróide
         bool isServer = NetworkManager.Singleton == null || NetworkManager.Singleton.IsServer;
-        if (isServer)
+        bool hasPlayers = NetworkManager.Singleton.ConnectedClients.Count > 0;
+        if (isServer && hasPlayers)
             AsteroidUpdate();
     }
 
