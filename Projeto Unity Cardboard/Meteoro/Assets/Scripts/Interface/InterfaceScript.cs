@@ -7,7 +7,6 @@ public class InterfaceScript : MonoBehaviour
     public GameObject menuPanel;
     public GameObject configPanel;
     public GameObject sobrePanel;
-    public GameObject controllerPanel;
     public GameObject multiplayerPanel;
 
     void Start()
@@ -23,7 +22,6 @@ public class InterfaceScript : MonoBehaviour
         menuPanel.SetActive(false);
         configPanel.SetActive(false);
         sobrePanel.SetActive(false);
-        controllerPanel.SetActive(false);
         multiplayerPanel.SetActive(false);
 
         // Ativa somente o painel selecionado

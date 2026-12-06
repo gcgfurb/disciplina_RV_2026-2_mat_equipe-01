@@ -7,19 +7,22 @@ public class ConfigController : MonoBehaviour
 {
     [Header("Volume")]
     public Image[] barrasVolume;
-
     private int volume = 3;
 
     [Header("FPS")]
     public TMP_Text textoFPS;
-
     private int fpsAtual = 60;
+
+    [Header("Controller")]
+    public TMP_Text textoController;
+    public ControllerType controllerType = ControllerType.Touch;
 
     void Start()
     {
         AtualizarBarrasVolume();
         AtualizarTextoFPS();
 
+        QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = fpsAtual;
     }
 
@@ -88,5 +91,32 @@ public class ConfigController : MonoBehaviour
     void AtualizarTextoFPS()
     {
         textoFPS.text = fpsAtual + " FPS";
+    }
+
+    // =================================
+    // CONTROLLER
+    // =================================
+
+    public void SetControllerTouch()
+    {
+        controllerType = ControllerType.Touch;
+        CustomCardboardReticlePointer.instance.controllerType = controllerType;
+        AtualizarControllerText();
+    }
+
+    public void SetControllerTimer()
+    {
+        controllerType = ControllerType.Timer;
+        CustomCardboardReticlePointer.instance.controllerType = controllerType;
+        AtualizarControllerText();
+    }
+
+    void AtualizarControllerText()
+    {
+        switch (controllerType)
+        {
+            case ControllerType.Timer: textoController.text = "Timer"; break;
+            case ControllerType.Touch: textoController.text = "Touch"; break;
+        }
     }
 }
