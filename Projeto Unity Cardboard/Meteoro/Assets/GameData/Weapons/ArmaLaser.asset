@@ -16,9 +16,9 @@ MonoBehaviour:
   damage: 2
   cooldown: 0.5
   spread: 0
-  cost: 10
+  cost: 20
   texture: {fileID: 2800000, guid: 3a2ee64d0e90c8a4ca088cd87543c952, type: 3}
   textureMaterial: {fileID: 2100000, guid: 950845d6e009ee9468e6a1738f486225, type: 2}
   range: 1000
-  color: {r: 1, g: 0, b: 0.90270615, a: 1}
+  color: {r: 0, g: 1, b: 1, a: 1}
   tracerTime: 0.12
