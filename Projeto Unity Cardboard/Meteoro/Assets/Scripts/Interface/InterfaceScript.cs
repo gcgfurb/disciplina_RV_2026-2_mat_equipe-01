@@ -35,7 +35,8 @@ public class InterfaceScript : MonoBehaviour
 
     public void ChangeSceneByName(string name)
     {
-        ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
+        if(ConnectionManager.instance.IsServer)
+            ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
     }
 
     public void StartSinglePlayer()
