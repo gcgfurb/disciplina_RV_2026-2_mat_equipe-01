@@ -3,6 +3,7 @@ using UnityEngine;
 public class WeaponSwitch : MonoBehaviour
 {
     [SerializeField] private TextMesh text;
+    [SerializeField] private MeshRenderer texture;
 
     public Weapon weapon;
     
@@ -18,6 +19,7 @@ public class WeaponSwitch : MonoBehaviour
     private void Start()
     {
         equipped = unlocked = (weapon == GameManager.instance.weapons[GameManager.instance.startingWeaponIndex]);
+        texture.material = weapon.textureMaterial;
         UpdateText();
     }
 
@@ -52,17 +54,17 @@ public class WeaponSwitch : MonoBehaviour
     {
         if (!unlocked)
         {
-            text.text = weapon.weaponName + "\n Costs: " + weapon.cost;
+            text.text = weapon.weaponName + "\nCosts: " + weapon.cost;
         }
         else
         {
             if (!equipped)
             {
-                text.text = weapon.weaponName + "\n Unlocked";
+                text.text = weapon.weaponName + "\nUnlocked";
             }
             else
             {
-                text.text = weapon.weaponName + "\n Equipped";
+                text.text = weapon.weaponName + "\nEquipped";
             }
         }
     }
