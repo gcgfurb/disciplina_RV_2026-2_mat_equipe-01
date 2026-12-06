@@ -43,13 +43,13 @@ public class InterfaceScript : MonoBehaviour
         ConnectionManager.instance.StartSinglePlayer();
     }
 
-    public void DiscoverServers()
+    public void StartServer()
     {
-        ConnectionManager.instance.DiscoverServers();
+        ConnectionManager.instance.InitializeServer();
     }
 
-    public void StartHosting()
+    public void StartClient()
     {
-        ConnectionManager.instance.StartHosting();
+        ConnectionManager.instance.ConnectAsClient();
     }
 }
