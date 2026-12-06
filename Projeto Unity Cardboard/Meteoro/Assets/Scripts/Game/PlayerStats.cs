@@ -33,6 +33,6 @@ public class PlayerStats : MonoBehaviour
         if (currentCooldown > 0) currentCooldown -= Time.deltaTime;
         else currentCooldown = 0.0f;
 
-        moneyText.text = "Money: " + money;
+        moneyText.text = money.ToString();
     }
 }

@@ -47,7 +47,7 @@ public class ShipStats : NetworkBehaviour
             if (health.Value <= 0.0f)
                 dead.Value = true;
 
-        if (!dead.Value) healthText.text = "Health: " + Mathf.CeilToInt(health.Value).ToString();
+        if (!dead.Value) healthText.text = Mathf.CeilToInt(health.Value).ToString();
         else healthText.text = "Dead";
     }
 }
