@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using Unity.Netcode.Transports.SinglePlayer;
 using Unity.Netcode.Transports.UTP;
+using UnityEngine.SceneManagement;
 
 public class ConnectionManager : NetworkManager
 {
@@ -12,6 +13,12 @@ public class ConnectionManager : NetworkManager
     {
         instance = this;
         m_DefaultTransport = NetworkConfig.NetworkTransport;
+    }
+
+    [Rpc(SendTo.Server)]
+    public void ChangeSceneByNameRpc(string name)
+    {
+        ConnectionManager.instance.SceneManager.LoadScene(name, LoadSceneMode.Single);
     }
 
     public void StartHosting()
