@@ -54,6 +54,13 @@ public class InterfaceScript : MonoBehaviour
         clickedStart = true;
     }
 
+    public void StartHost()
+    {
+        if (clickedStart) return;
+        ConnectionManager.Instance.StartHosting();
+        clickedStart = true;
+    }
+
     public void StartClient()
     {
         if (clickedStart) return;
