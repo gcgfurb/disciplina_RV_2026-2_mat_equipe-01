@@ -15,7 +15,7 @@ public class SpawnLocation : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if(!NetworkObject.IsSpawned && IsHost)
+        if(!NetworkObject.IsSpawned && (IsServer || IsHost))
             NetworkObject.Spawn();
     }
 }
